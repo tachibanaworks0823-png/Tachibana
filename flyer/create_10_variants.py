@@ -276,8 +276,6 @@ def v03_gold_black_luxury():
         d = ImageDraw.Draw(img)
         d.text((x + 16, y + h - 55), f"{price}  {name}", font=fnt(22), fill=(255, 240, 210))
 
-    d.rectangle((40, 1600, W - 40, 1700), outline=gold, width=2)
-    center(d, "店内限定　・　数量限定　・　なくなり次第終了", 1630, fnt(24), gold)
     return img
 
 
