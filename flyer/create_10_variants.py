@@ -256,25 +256,32 @@ def v03_gold_black_luxury():
     center(d, "特別オードブル", 165, fnt(56), gold)
     d.line((W // 2 - 120, 245, W // 2 + 120, 245), fill=gold, width=2)
 
-    # overlapping large photos with price chips
-    layouts = [
-        (40, 280, 580, 420, ITEMS_A[0], "¥2,000"),
-        (640, 280, 560, 300, ITEMS_A[1], "¥2,000"),
-        (640, 600, 560, 280, ITEMS_A[2], "¥2,000"),
-        (40, 740, 580, 360, ITEMS_B[0], "¥3,000"),
-        (640, 920, 560, 320, ITEMS_B[1], "¥3,000"),
-        (40, 1140, 580, 420, ITEMS_B[2], "¥3,000"),
+    # 左右同じサイズの2列×3段グリッド
+    margin_x = 40
+    gap = 20
+    top = 280
+    bottom = H - 50
+    col_w = (W - margin_x * 2 - gap) // 2
+    row_h = (bottom - top - gap * 2) // 3
+    columns = [
+        (margin_x, ITEMS_A, "¥2,000"),
+        (margin_x + col_w + gap, ITEMS_B, "¥3,000"),
     ]
-    for x, y, w, h, (name, path), price in layouts:
-        ph = cover(path, (w, h), sat=0.95, con=1.15)
-        img.paste(ph, (x, y))
-        d.rectangle((x, y, x + w, y + h), outline=gold, width=2)
-        # caption bar
-        d.rectangle((x, y + h - 70, x + w, y + h), fill=(0, 0, 0, ))
-        overlay = Image.new("RGBA", (w, 70), (0, 0, 0, 200))
-        img.paste(Image.alpha_composite(ph.crop((0, h - 70, w, h)).convert("RGBA"), overlay).convert("RGB"), (x, y + h - 70))
-        d = ImageDraw.Draw(img)
-        d.text((x + 16, y + h - 55), f"{price}  {name}", font=fnt(22), fill=(255, 240, 210))
+    for x0, items, price in columns:
+        for i, (name, path) in enumerate(items):
+            x = x0
+            y = top + i * (row_h + gap)
+            w, h = col_w, row_h
+            ph = cover(path, (w, h), sat=0.95, con=1.15)
+            img.paste(ph, (x, y))
+            d.rectangle((x, y, x + w, y + h), outline=gold, width=2)
+            overlay = Image.new("RGBA", (w, 70), (0, 0, 0, 200))
+            img.paste(
+                Image.alpha_composite(ph.crop((0, h - 70, w, h)).convert("RGBA"), overlay).convert("RGB"),
+                (x, y + h - 70),
+            )
+            d = ImageDraw.Draw(img)
+            d.text((x + 16, y + h - 55), f"{price}  {name}", font=fnt(22), fill=(255, 240, 210))
 
     return img
 
