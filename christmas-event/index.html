@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Four Seasons Christmas Event</title>
+<style>
+@font-face {
+  font-family: "Cinzel";
+  src: url("fonts/cinzel700.ttf") format("truetype");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/ns400.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/ns700.ttf") format("truetype");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/ns900.ttf") format("truetype");
+  font-weight: 900;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("fonts/playfair700.ttf") format("truetype");
+  font-weight: 700;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1754px;
+  height: 1240px;
+  overflow: hidden;
+  background: #000;
+}
+#flyer {
+  position: relative;
+  width: 1754px;
+  height: 1240px;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+}
+.wash {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 280px;
+  background:
+    radial-gradient(ellipse 80% 100% at 50% -10%, rgba(255,196,70,.42), transparent 62%),
+    radial-gradient(ellipse 40% 80% at 18% 0%, rgba(255,80,60,.18), transparent 70%),
+    radial-gradient(ellipse 40% 80% at 82% 0%, rgba(80,140,255,.18), transparent 70%);
+  pointer-events: none;
+}
+.strand {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(255,226,150,.95), rgba(255,210,120,.15) 70%, transparent);
+  pointer-events: none;
+}
+.star, .dot {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.star {
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+  filter: drop-shadow(0 0 4px rgba(255,226,160,.95));
+}
+.dot {
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255,220,140,.95);
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.orn {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 12px 10px rgba(0,0,0,.5));
+  pointer-events: none;
+}
+.string {
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(245,214,140,.2), #f0d48a 30%, #f3dc9a);
+}
+.ball { width: 100%; height: auto; display: block; }
+.content {
+  position: absolute;
+  left: 230px;
+  right: 230px;
+  top: 248px;
+  bottom: 188px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  z-index: 2;
+}
+.titleblock { display: flex; flex-direction: column; align-items: center; }
+h1 {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 92px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow:
+    0 0 10px rgba(255,244,220,.9),
+    0 0 26px rgba(255,186,80,.55),
+    0 0 48px rgba(255,80,90,.22);
+}
+.rule {
+  width: 220px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, #f6d98a 20%, #fff6d2 50%, #f6d98a 80%, transparent);
+}
+.dates {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 54px;
+  letter-spacing: 0.04em;
+  color: #ffd000;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 0 16px rgba(255,200,40,.28);
+}
+.dates span {
+  font-size: 0.62em;
+  letter-spacing: 0.06em;
+  margin-left: 1px;
+}
+.badge {
+  background: #ffe032;
+  color: #161616;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  padding: 16px 34px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 0 rgba(0,0,0,.28), 0 0 24px rgba(255,214,40,.18);
+}
+.perk {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  letter-spacing: 0.06em;
+  color: #ffd000;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+.perk .note {
+  margin-left: 14px;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.hero {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 78px;
+  letter-spacing: 0.16em;
+  color: #fff;
+  white-space: nowrap;
+  text-indent: 0.16em;
+  text-shadow: 0 2px 0 rgba(0,0,0,.45), 0 0 18px rgba(255,255,255,.15);
+}
+footer {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 42px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+.cats {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: #fff;
+}
+.shop {
+  margin-top: 6px;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 58px;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  color: #fff;
+}
+.contact { text-align: left; }
+.addr {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+.tel {
+  margin-top: 8px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+</style>
+</head>
+<body>
+<div id="flyer">
+  <div class="wash"></div>
+  <div class="strand" style="left:-1px;height:107px"></div><div class="strand" style="left:30px;height:111px"></div><div class="strand" style="left:84px;height:148px"></div><div class="strand" style="left:117px;height:218px"></div><div class="strand" style="left:145px;height:94px"></div><div class="strand" style="left:177px;height:105px"></div><div class="strand" style="left:217px;height:156px"></div><div class="strand" style="left:270px;height:157px"></div><div class="strand" style="left:289px;height:91px"></div><div class="strand" style="left:339px;height:101px"></div><div class="strand" style="left:376px;height:138px"></div><div class="strand" style="left:418px;height:192px"></div><div class="strand" style="left:447px;height:116px"></div><div class="strand" style="left:489px;height:145px"></div><div class="strand" style="left:530px;height:113px"></div><div class="strand" style="left:550px;height:133px"></div><div class="strand" style="left:593px;height:95px"></div><div class="strand" style="left:630px;height:149px"></div><div class="strand" style="left:667px;height:97px"></div><div class="strand" style="left:719px;height:127px"></div><div class="strand" style="left:737px;height:75px"></div><div class="strand" style="left:779px;height:120px"></div><div class="strand" style="left:813px;height:96px"></div><div class="strand" style="left:849px;height:155px"></div><div class="strand" style="left:903px;height:148px"></div><div class="strand" style="left:930px;height:97px"></div><div class="strand" style="left:970px;height:132px"></div><div class="strand" style="left:1017px;height:76px"></div><div class="strand" style="left:1035px;height:74px"></div><div class="strand" style="left:1074px;height:74px"></div><div class="strand" style="left:1128px;height:141px"></div><div class="strand" style="left:1157px;height:70px"></div><div class="strand" style="left:1200px;height:146px"></div><div class="strand" style="left:1224px;height:139px"></div><div class="strand" style="left:1276px;height:96px"></div><div class="strand" style="left:1299px;height:138px"></div><div class="strand" style="left:1338px;height:167px"></div><div class="strand" style="left:1386px;height:211px"></div><div class="strand" style="left:1412px;height:228px"></div><div class="strand" style="left:1454px;height:101px"></div><div class="strand" style="left:1484px;height:169px"></div><div class="strand" style="left:1531px;height:184px"></div><div class="strand" style="left:1572px;height:105px"></div><div class="strand" style="left:1595px;height:141px"></div><div class="strand" style="left:1640px;height:214px"></div><div class="strand" style="left:1676px;height:211px"></div><div class="strand" style="left:1707px;height:202px"></div><div class="strand" style="left:1753px;height:119px"></div>
+  <i class="star" style="left:224px;top:281px;width:8px;height:8px;background:#fff;opacity:0.71;transform:rotate(33deg)"></i><i class="star" style="left:337px;top:0px;width:7px;height:7px;background:#fff;opacity:0.92;transform:rotate(19deg)"></i><i class="star" style="left:1020px;top:25px;width:7px;height:7px;background:#fff8e4;opacity:0.83;transform:rotate(8deg)"></i><i class="star" style="left:931px;top:144px;width:11px;height:11px;background:#fff8e4;opacity:0.71;transform:rotate(38deg)"></i><i class="dot" style="left:647px;top:67px;width:2px;height:2px;background:#ffe7a6;opacity:0.57"></i><i class="dot" style="left:1690px;top:196px;width:4px;height:4px;background:#fff;opacity:0.85"></i><i class="star" style="left:1426px;top:54px;width:8px;height:8px;background:#fff;opacity:0.77;transform:rotate(13deg)"></i><i class="dot" style="left:850px;top:62px;width:3px;height:3px;background:#fff;opacity:0.67"></i><i class="star" style="left:658px;top:228px;width:8px;height:8px;background:#fff;opacity:0.93;transform:rotate(8deg)"></i><i class="dot" style="left:22px;top:272px;width:5px;height:5px;background:#ffe7a6;opacity:0.80"></i><i class="dot" style="left:1710px;top:61px;width:3px;height:3px;background:#ffe7a6;opacity:0.63"></i><i class="star" style="left:1565px;top:170px;width:22px;height:22px;background:#fff;opacity:0.98;transform:rotate(12deg)"></i><i class="star" style="left:1664px;top:256px;width:18px;height:18px;background:#fff;opacity:0.72;transform:rotate(8deg)"></i><i class="dot" style="left:701px;top:1px;width:3px;height:3px;background:#fff;opacity:0.81"></i><i class="dot" style="left:869px;top:116px;width:3px;height:3px;background:#ffe7a6;opacity:0.90"></i><i class="dot" style="left:1144px;top:66px;width:3px;height:3px;background:#ffe7a6;opacity:0.84"></i><i class="star" style="left:1299px;top:103px;width:9px;height:9px;background:#fff;opacity:0.80;transform:rotate(10deg)"></i><i class="dot" style="left:305px;top:7px;width:5px;height:5px;background:#ffe7a6;opacity:0.60"></i><i class="star" style="left:687px;top:14px;width:7px;height:7px;background:#fff8e4;opacity:0.74;transform:rotate(3deg)"></i><i class="dot" style="left:1610px;top:25px;width:4px;height:4px;background:#ffe7a6;opacity:0.59"></i><i class="dot" style="left:190px;top:276px;width:2px;height:2px;background:#fff;opacity:0.68"></i><i class="dot" style="left:128px;top:251px;width:2px;height:2px;background:#fff;opacity:0.76"></i><i class="dot" style="left:712px;top:217px;width:2px;height:2px;background:#ffe7a6;opacity:0.73"></i><i class="star" style="left:1579px;top:13px;width:11px;height:11px;background:#fff8e4;opacity:0.75;transform:rotate(36deg)"></i><i class="dot" style="left:299px;top:86px;width:4px;height:4px;background:#fff;opacity:0.81"></i><i class="star" style="left:1543px;top:69px;width:8px;height:8px;background:#fff;opacity:0.97;transform:rotate(5deg)"></i><i class="star" style="left:663px;top:151px;width:9px;height:9px;background:#fff;opacity:0.81;transform:rotate(6deg)"></i><i class="star" style="left:750px;top:164px;width:10px;height:10px;background:#fff;opacity:0.97;transform:rotate(1deg)"></i><i class="dot" style="left:1559px;top:9px;width:2px;height:2px;background:#ffe7a6;opacity:0.62"></i><i class="dot" style="left:1192px;top:60px;width:3px;height:3px;background:#ffe7a6;opacity:0.86"></i><i class="star" style="left:973px;top:105px;width:8px;height:8px;background:#fff8e4;opacity:0.79;transform:rotate(4deg)"></i><i class="star" style="left:1717px;top:242px;width:11px;height:11px;background:#fff8e4;opacity:0.86;transform:rotate(30deg)"></i><i class="dot" style="left:1081px;top:145px;width:3px;height:3px;background:#fff;opacity:0.59"></i><i class="dot" style="left:631px;top:113px;width:3px;height:3px;background:#fff;opacity:0.64"></i><i class="star" style="left:394px;top:285px;width:9px;height:9px;background:#fff;opacity:0.94;transform:rotate(23deg)"></i><i class="dot" style="left:795px;top:136px;width:2px;height:2px;background:#fff;opacity:0.57"></i><i class="dot" style="left:436px;top:115px;width:2px;height:2px;background:#ffe7a6;opacity:0.55"></i><i class="dot" style="left:973px;top:168px;width:3px;height:3px;background:#fff;opacity:0.76"></i><i class="star" style="left:1761px;top:3px;width:8px;height:8px;background:#fff8e4;opacity:0.94;transform:rotate(21deg)"></i><i class="star" style="left:1565px;top:32px;width:10px;height:10px;background:#fff8e4;opacity:0.88;transform:rotate(30deg)"></i><i class="star" style="left:108px;top:10px;width:22px;height:22px;background:#fff8e4;opacity:0.92;transform:rotate(38deg)"></i><i class="dot" style="left:445px;top:186px;width:2px;height:2px;background:#fff;opacity:0.73"></i><i class="star" style="left:1410px;top:38px;width:6px;height:6px;background:#fff;opacity:0.80;transform:rotate(35deg)"></i><i class="star" style="left:430px;top:226px;width:6px;height:6px;background:#fff8e4;opacity:1.00;transform:rotate(14deg)"></i><i class="star" style="left:795px;top:75px;width:18px;height:18px;background:#fff;opacity:0.88;transform:rotate(11deg)"></i><i class="star" style="left:1213px;top:72px;width:16px;height:16px;background:#fff8e4;opacity:0.94;transform:rotate(14deg)"></i><i class="star" style="left:444px;top:195px;width:9px;height:9px;background:#fff;opacity:0.73;transform:rotate(0deg)"></i><i class="star" style="left:961px;top:198px;width:10px;height:10px;background:#fff8e4;opacity:0.78;transform:rotate(3deg)"></i><i class="dot" style="left:1472px;top:188px;width:2px;height:2px;background:#ffe7a6;opacity:0.93"></i><i class="star" style="left:1242px;top:23px;width:6px;height:6px;background:#fff8e4;opacity:0.73;transform:rotate(12deg)"></i><i class="star" style="left:1577px;top:191px;width:16px;height:16px;background:#fff;opacity:0.89;transform:rotate(32deg)"></i><i class="star" style="left:1671px;top:3px;width:7px;height:7px;background:#fff8e4;opacity:0.80;transform:rotate(32deg)"></i><i class="dot" style="left:554px;top:226px;width:2px;height:2px;background:#fff;opacity:0.80"></i><i class="dot" style="left:666px;top:90px;width:2px;height:2px;background:#ffe7a6;opacity:0.79"></i><i class="dot" style="left:1430px;top:163px;width:2px;height:2px;background:#ffe7a6;opacity:0.74"></i><i class="star" style="left:250px;top:166px;width:8px;height:8px;background:#fff;opacity:0.90;transform:rotate(16deg)"></i><i class="star" style="left:1112px;top:96px;width:7px;height:7px;background:#fff;opacity:0.84;transform:rotate(4deg)"></i><i class="dot" style="left:1718px;top:267px;width:3px;height:3px;background:#ffe7a6;opacity:0.77"></i><i class="dot" style="left:668px;top:73px;width:3px;height:3px;background:#fff;opacity:0.76"></i><i class="dot" style="left:1298px;top:17px;width:4px;height:4px;background:#ffe7a6;opacity:0.76"></i><i class="dot" style="left:1658px;top:76px;width:3px;height:3px;background:#ffe7a6;opacity:0.59"></i><i class="star" style="left:155px;top:33px;width:9px;height:9px;background:#fff8e4;opacity:0.90;transform:rotate(11deg)"></i><i class="dot" style="left:407px;top:104px;width:5px;height:5px;background:#ffe7a6;opacity:0.77"></i><i class="star" style="left:183px;top:102px;width:11px;height:11px;background:#fff8e4;opacity:0.75;transform:rotate(39deg)"></i><i class="dot" style="left:778px;top:94px;width:4px;height:4px;background:#ffe7a6;opacity:0.60"></i><i class="star" style="left:1438px;top:247px;width:14px;height:14px;background:#fff;opacity:0.96;transform:rotate(11deg)"></i><i class="dot" style="left:848px;top:0px;width:4px;height:4px;background:#fff;opacity:0.91"></i><i class="star" style="left:1655px;top:61px;width:14px;height:14px;background:#fff;opacity:0.99;transform:rotate(23deg)"></i><i class="star" style="left:477px;top:124px;width:11px;height:11px;background:#fff;opacity:0.83;transform:rotate(13deg)"></i><i class="dot" style="left:1663px;top:1px;width:5px;height:5px;background:#fff;opacity:0.70"></i><i class="star" style="left:1426px;top:138px;width:8px;height:8px;background:#fff8e4;opacity:0.80;transform:rotate(31deg)"></i><i class="star" style="left:1040px;top:29px;width:6px;height:6px;background:#fff8e4;opacity:0.71;transform:rotate(17deg)"></i><i class="star" style="left:593px;top:223px;width:8px;height:8px;background:#fff8e4;opacity:0.94;transform:rotate(20deg)"></i><i class="star" style="left:592px;top:31px;width:7px;height:7px;background:#fff;opacity:0.83;transform:rotate(0deg)"></i><i class="star" style="left:1680px;top:137px;width:8px;height:8px;background:#fff8e4;opacity:0.71;transform:rotate(10deg)"></i><i class="dot" style="left:1067px;top:100px;width:4px;height:4px;background:#ffe7a6;opacity:0.88"></i><i class="star" style="left:874px;top:135px;width:6px;height:6px;background:#fff8e4;opacity:0.96;transform:rotate(6deg)"></i><i class="star" style="left:1671px;top:13px;width:11px;height:11px;background:#fff;opacity:0.95;transform:rotate(37deg)"></i><i class="star" style="left:465px;top:289px;width:10px;height:10px;background:#fff8e4;opacity:0.97;transform:rotate(31deg)"></i><i class="star" style="left:635px;top:201px;width:6px;height:6px;background:#fff;opacity:0.86;transform:rotate(33deg)"></i><i class="star" style="left:1523px;top:91px;width:7px;height:7px;background:#fff8e4;opacity:0.73;transform:rotate(25deg)"></i><i class="star" style="left:313px;top:0px;width:8px;height:8px;background:#fff8e4;opacity:0.71;transform:rotate(11deg)"></i><i class="star" style="left:31px;top:256px;width:7px;height:7px;background:#fff8e4;opacity:0.80;transform:rotate(18deg)"></i><i class="star" style="left:262px;top:47px;width:11px;height:11px;background:#fff;opacity:0.99;transform:rotate(31deg)"></i><i class="dot" style="left:21px;top:144px;width:4px;height:4px;background:#fff;opacity:0.86"></i><i class="star" style="left:761px;top:70px;width:7px;height:7px;background:#fff8e4;opacity:0.88;transform:rotate(31deg)"></i><i class="star" style="left:370px;top:1px;width:7px;height:7px;background:#fff8e4;opacity:0.98;transform:rotate(16deg)"></i><i class="star" style="left:1709px;top:108px;width:6px;height:6px;background:#fff8e4;opacity:0.90;transform:rotate(26deg)"></i><i class="dot" style="left:37px;top:135px;width:2px;height:2px;background:#ffe7a6;opacity:0.85"></i><i class="dot" style="left:256px;top:275px;width:4px;height:4px;background:#ffe7a6;opacity:0.65"></i><i class="dot" style="left:1438px;top:115px;width:4px;height:4px;background:#ffe7a6;opacity:0.76"></i><i class="star" style="left:886px;top:12px;width:8px;height:8px;background:#fff8e4;opacity:0.95;transform:rotate(34deg)"></i><i class="star" style="left:208px;top:207px;width:6px;height:6px;background:#fff8e4;opacity:0.85;transform:rotate(12deg)"></i><i class="star" style="left:293px;top:83px;width:11px;height:11px;background:#fff;opacity:0.97;transform:rotate(13deg)"></i><i class="star" style="left:1491px;top:144px;width:6px;height:6px;background:#fff8e4;opacity:0.84;transform:rotate(23deg)"></i><i class="dot" style="left:1396px;top:58px;width:4px;height:4px;background:#fff;opacity:0.90"></i><i class="dot" style="left:770px;top:1px;width:2px;height:2px;background:#fff;opacity:0.71"></i><i class="dot" style="left:1458px;top:66px;width:2px;height:2px;background:#fff;opacity:0.60"></i><i class="dot" style="left:743px;top:205px;width:5px;height:5px;background:#fff;opacity:0.79"></i><i class="dot" style="left:1705px;top:221px;width:4px;height:4px;background:#fff;opacity:0.92"></i><i class="dot" style="left:281px;top:69px;width:4px;height:4px;background:#ffe7a6;opacity:0.93"></i><i class="star" style="left:33px;top:24px;width:8px;height:8px;background:#fff;opacity:0.83;transform:rotate(1deg)"></i><i class="dot" style="left:8px;top:1px;width:2px;height:2px;background:#ffe7a6;opacity:0.90"></i><i class="dot" style="left:1395px;top:32px;width:2px;height:2px;background:#fff;opacity:0.73"></i><i class="star" style="left:89px;top:154px;width:9px;height:9px;background:#fff8e4;opacity:0.87;transform:rotate(33deg)"></i><i class="dot" style="left:779px;top:10px;width:5px;height:5px;background:#fff;opacity:0.76"></i><i class="star" style="left:807px;top:113px;width:6px;height:6px;background:#fff8e4;opacity:0.87;transform:rotate(40deg)"></i><i class="star" style="left:76px;top:295px;width:6px;height:6px;background:#fff8e4;opacity:0.92;transform:rotate(13deg)"></i><i class="star" style="left:1390px;top:65px;width:16px;height:16px;background:#fff8e4;opacity:0.84;transform:rotate(32deg)"></i><i class="dot" style="left:190px;top:39px;width:5px;height:5px;background:#ffe7a6;opacity:0.72"></i><i class="dot" style="left:235px;top:59px;width:2px;height:2px;background:#ffe7a6;opacity:0.59"></i><i class="star" style="left:500px;top:164px;width:8px;height:8px;background:#fff8e4;opacity:0.85;transform:rotate(4deg)"></i><i class="dot" style="left:1308px;top:5px;width:2px;height:2px;background:#fff;opacity:0.68"></i><i class="star" style="left:1124px;top:1px;width:9px;height:9px;background:#fff;opacity:0.86;transform:rotate(32deg)"></i><i class="star" style="left:798px;top:19px;width:11px;height:11px;background:#fff8e4;opacity:0.92;transform:rotate(9deg)"></i><i class="dot" style="left:402px;top:105px;width:3px;height:3px;background:#fff;opacity:0.82"></i><i class="dot" style="left:1677px;top:5px;width:2px;height:2px;background:#ffe7a6;opacity:0.83"></i><i class="star" style="left:755px;top:4px;width:9px;height:9px;background:#fff8e4;opacity:0.87;transform:rotate(16deg)"></i><i class="dot" style="left:1652px;top:271px;width:5px;height:5px;background:#ffe7a6;opacity:0.72"></i><i class="star" style="left:192px;top:44px;width:6px;height:6px;background:#fff8e4;opacity:0.71;transform:rotate(33deg)"></i><i class="star" style="left:139px;top:1px;width:18px;height:18px;background:#fff8e4;opacity:0.93;transform:rotate(31deg)"></i><i class="star" style="left:1401px;top:67px;width:12px;height:12px;background:#fff8e4;opacity:0.88;transform:rotate(37deg)"></i><i class="star" style="left:1727px;top:37px;width:10px;height:10px;background:#fff8e4;opacity:0.95;transform:rotate(37deg)"></i><i class="star" style="left:1053px;top:143px;width:22px;height:22px;background:#fff8e4;opacity:0.74;transform:rotate(16deg)"></i><i class="star" style="left:1230px;top:65px;width:14px;height:14px;background:#fff;opacity:0.91;transform:rotate(6deg)"></i><i class="star" style="left:998px;top:0px;width:22px;height:22px;background:#fff8e4;opacity:0.83;transform:rotate(18deg)"></i><i class="star" style="left:1686px;top:77px;width:8px;height:8px;background:#fff8e4;opacity:0.86;transform:rotate(37deg)"></i><i class="dot" style="left:1485px;top:84px;width:5px;height:5px;background:#ffe7a6;opacity:0.84"></i><i class="dot" style="left:822px;top:129px;width:4px;height:4px;background:#fff;opacity:0.57"></i><i class="dot" style="left:563px;top:133px;width:3px;height:3px;background:#fff;opacity:0.60"></i><i class="dot" style="left:1658px;top:17px;width:5px;height:5px;background:#ffe7a6;opacity:0.71"></i><i class="star" style="left:1134px;top:110px;width:22px;height:22px;background:#fff8e4;opacity:0.77;transform:rotate(18deg)"></i><i class="dot" style="left:68px;top:59px;width:3px;height:3px;background:#ffe7a6;opacity:0.60"></i><i class="dot" style="left:1032px;top:55px;width:2px;height:2px;background:#ffe7a6;opacity:0.64"></i><i class="star" style="left:863px;top:253px;width:11px;height:11px;background:#fff8e4;opacity:0.89;transform:rotate(36deg)"></i><i class="dot" style="left:1148px;top:6px;width:2px;height:2px;background:#ffe7a6;opacity:0.67"></i><i class="star" style="left:440px;top:163px;width:10px;height:10px;background:#fff;opacity:0.87;transform:rotate(10deg)"></i><i class="star" style="left:1037px;top:110px;width:11px;height:11px;background:#fff8e4;opacity:0.74;transform:rotate(18deg)"></i><i class="star" style="left:287px;top:171px;width:6px;height:6px;background:#fff8e4;opacity:0.93;transform:rotate(7deg)"></i><i class="star" style="left:1196px;top:164px;width:6px;height:6px;background:#fff;opacity:0.79;transform:rotate(1deg)"></i><i class="star" style="left:144px;top:213px;width:7px;height:7px;background:#fff;opacity:0.95;transform:rotate(5deg)"></i><i class="star" style="left:1327px;top:215px;width:8px;height:8px;background:#fff8e4;opacity:0.96;transform:rotate(6deg)"></i><i class="dot" style="left:952px;top:191px;width:3px;height:3px;background:#fff;opacity:0.57"></i><i class="star" style="left:452px;top:80px;width:7px;height:7px;background:#fff8e4;opacity:0.88;transform:rotate(10deg)"></i><i class="dot" style="left:933px;top:58px;width:5px;height:5px;background:#ffe7a6;opacity:0.65"></i><i class="star" style="left:991px;top:178px;width:8px;height:8px;background:#fff8e4;opacity:0.98;transform:rotate(8deg)"></i><i class="dot" style="left:1490px;top:57px;width:4px;height:4px;background:#ffe7a6;opacity:0.60"></i><i class="star" style="left:562px;top:108px;width:6px;height:6px;background:#fff8e4;opacity:0.77;transform:rotate(13deg)"></i><i class="dot" style="left:700px;top:33px;width:4px;height:4px;background:#fff;opacity:0.87"></i><i class="dot" style="left:1483px;top:145px;width:3px;height:3px;background:#ffe7a6;opacity:0.73"></i><i class="star" style="left:488px;top:292px;width:11px;height:11px;background:#fff;opacity:0.91;transform:rotate(36deg)"></i><i class="dot" style="left:851px;top:98px;width:2px;height:2px;background:#ffe7a6;opacity:0.81"></i><i class="dot" style="left:817px;top:6px;width:2px;height:2px;background:#fff;opacity:0.99"></i><i class="star" style="left:915px;top:283px;width:6px;height:6px;background:#fff8e4;opacity:0.96;transform:rotate(14deg)"></i><i class="dot" style="left:1531px;top:123px;width:2px;height:2px;background:#ffe7a6;opacity:0.68"></i><i class="star" style="left:1608px;top:88px;width:11px;height:11px;background:#fff;opacity:0.89;transform:rotate(16deg)"></i><i class="dot" style="left:743px;top:115px;width:3px;height:3px;background:#ffe7a6;opacity:0.83"></i><i class="star" style="left:1346px;top:41px;width:8px;height:8px;background:#fff;opacity:0.83;transform:rotate(5deg)"></i><i class="dot" style="left:1284px;top:63px;width:2px;height:2px;background:#ffe7a6;opacity:0.76"></i><i class="star" style="left:1096px;top:68px;width:16px;height:16px;background:#fff;opacity:0.88;transform:rotate(19deg)"></i><i class="dot" style="left:1763px;top:71px;width:3px;height:3px;background:#ffe7a6;opacity:0.88"></i><i class="star" style="left:361px;top:112px;width:11px;height:11px;background:#fff;opacity:0.74;transform:rotate(5deg)"></i><i class="dot" style="left:164px;top:169px;width:2px;height:2px;background:#fff;opacity:0.93"></i><i class="star" style="left:1398px;top:119px;width:11px;height:11px;background:#fff8e4;opacity:0.90;transform:rotate(33deg)"></i><i class="star" style="left:1541px;top:54px;width:9px;height:9px;background:#fff8e4;opacity:0.85;transform:rotate(16deg)"></i><i class="dot" style="left:574px;top:224px;width:3px;height:3px;background:#ffe7a6;opacity:0.97"></i><i class="star" style="left:885px;top:3px;width:8px;height:8px;background:#fff;opacity:0.78;transform:rotate(30deg)"></i><i class="star" style="left:1009px;top:68px;width:7px;height:7px;background:#fff;opacity:0.91;transform:rotate(10deg)"></i><i class="star" style="left:1293px;top:55px;width:7px;height:7px;background:#fff8e4;opacity:0.75;transform:rotate(5deg)"></i><i class="dot" style="left:1216px;top:83px;width:2px;height:2px;background:#fff;opacity:0.71"></i><i class="star" style="left:398px;top:9px;width:6px;height:6px;background:#fff;opacity:0.71;transform:rotate(20deg)"></i><i class="dot" style="left:156px;top:197px;width:4px;height:4px;background:#ffe7a6;opacity:0.96"></i><i class="dot" style="left:1004px;top:258px;width:3px;height:3px;background:#ffe7a6;opacity:0.79"></i><i class="star" style="left:534px;top:22px;width:11px;height:11px;background:#fff8e4;opacity:0.87;transform:rotate(21deg)"></i><i class="dot" style="left:743px;top:29px;width:2px;height:2px;background:#fff;opacity:0.89"></i><i class="star" style="left:1008px;top:82px;width:22px;height:22px;background:#fff8e4;opacity:0.80;transform:rotate(17deg)"></i><i class="star" style="left:166px;top:150px;width:8px;height:8px;background:#fff8e4;opacity:0.75;transform:rotate(5deg)"></i><i class="star" style="left:1199px;top:189px;width:8px;height:8px;background:#fff8e4;opacity:0.89;transform:rotate(1deg)"></i><i class="star" style="left:271px;top:148px;width:6px;height:6px;background:#fff8e4;opacity:1.00;transform:rotate(27deg)"></i><i class="star" style="left:1055px;top:52px;width:16px;height:16px;background:#fff8e4;opacity:0.79;transform:rotate(30deg)"></i><i class="dot" style="left:1371px;top:137px;width:2px;height:2px;background:#ffe7a6;opacity:0.64"></i><i class="dot" style="left:710px;top:30px;width:2px;height:2px;background:#ffe7a6;opacity:0.62"></i><i class="dot" style="left:485px;top:160px;width:2px;height:2px;background:#ffe7a6;opacity:0.88"></i><i class="star" style="left:-6px;top:74px;width:8px;height:8px;background:#fff8e4;opacity:0.78;transform:rotate(37deg)"></i><i class="star" style="left:1275px;top:59px;width:6px;height:6px;background:#fff8e4;opacity:0.96;transform:rotate(16deg)"></i><i class="dot" style="left:1276px;top:130px;width:3px;height:3px;background:#fff;opacity:0.66"></i><i class="star" style="left:1386px;top:166px;width:7px;height:7px;background:#fff;opacity:0.96;transform:rotate(0deg)"></i><i class="star" style="left:852px;top:86px;width:12px;height:12px;background:#fff;opacity:0.80;transform:rotate(11deg)"></i><i class="star" style="left:1171px;top:46px;width:9px;height:9px;background:#fff;opacity:0.99;transform:rotate(29deg)"></i><i class="dot" style="left:1698px;top:7px;width:3px;height:3px;background:#ffe7a6;opacity:0.70"></i><i class="star" style="left:224px;top:55px;width:7px;height:7px;background:#fff8e4;opacity:0.71;transform:rotate(22deg)"></i><i class="star" style="left:287px;top:220px;width:8px;height:8px;background:#fff8e4;opacity:0.76;transform:rotate(30deg)"></i><i class="star" style="left:72px;top:114px;width:9px;height:9px;background:#fff8e4;opacity:0.93;transform:rotate(9deg)"></i><i class="star" style="left:1354px;top:72px;width:9px;height:9px;background:#fff;opacity:0.81;transform:rotate(35deg)"></i><i class="star" style="left:739px;top:97px;width:9px;height:9px;background:#fff8e4;opacity:0.75;transform:rotate(26deg)"></i><i class="dot" style="left:1515px;top:3px;width:3px;height:3px;background:#ffe7a6;opacity:0.71"></i><i class="dot" style="left:969px;top:26px;width:3px;height:3px;background:#fff;opacity:0.75"></i><i class="dot" style="left:1253px;top:8px;width:2px;height:2px;background:#ffe7a6;opacity:0.98"></i><i class="dot" style="left:1212px;top:30px;width:5px;height:5px;background:#fff;opacity:0.73"></i><i class="star" style="left:45px;top:109px;width:16px;height:16px;background:#fff8e4;opacity:0.94;transform:rotate(31deg)"></i><i class="star" style="left:470px;top:41px;width:7px;height:7px;background:#fff8e4;opacity:0.94;transform:rotate(16deg)"></i><i class="dot" style="left:1291px;top:111px;width:2px;height:2px;background:#fff;opacity:0.96"></i><i class="star" style="left:180px;top:83px;width:9px;height:9px;background:#fff;opacity:0.82;transform:rotate(1deg)"></i><i class="star" style="left:1703px;top:85px;width:6px;height:6px;background:#fff8e4;opacity:1.00;transform:rotate(31deg)"></i><i class="dot" style="left:125px;top:66px;width:3px;height:3px;background:#fff;opacity:0.60"></i><i class="star" style="left:181px;top:0px;width:7px;height:7px;background:#fff;opacity:0.95;transform:rotate(35deg)"></i><i class="star" style="left:1553px;top:11px;width:6px;height:6px;background:#fff8e4;opacity:0.99;transform:rotate(2deg)"></i><i class="dot" style="left:1371px;top:204px;width:3px;height:3px;background:#fff;opacity:0.90"></i><i class="star" style="left:1233px;top:163px;width:11px;height:11px;background:#fff;opacity:0.92;transform:rotate(5deg)"></i><i class="star" style="left:1720px;top:65px;width:18px;height:18px;background:#fff8e4;opacity:0.89;transform:rotate(40deg)"></i><i class="dot" style="left:1578px;top:13px;width:2px;height:2px;background:#ffe7a6;opacity:0.94"></i><i class="dot" style="left:821px;top:131px;width:4px;height:4px;background:#fff;opacity:0.79"></i><i class="star" style="left:1743px;top:162px;width:9px;height:9px;background:#fff;opacity:0.92;transform:rotate(4deg)"></i><i class="star" style="left:1392px;top:99px;width:7px;height:7px;background:#fff;opacity:0.81;transform:rotate(0deg)"></i><i class="star" style="left:368px;top:106px;width:22px;height:22px;background:#fff8e4;opacity:0.70;transform:rotate(33deg)"></i><i class="star" style="left:198px;top:251px;width:9px;height:9px;background:#fff8e4;opacity:0.83;transform:rotate(37deg)"></i><i class="dot" style="left:319px;top:10px;width:5px;height:5px;background:#fff;opacity:0.61"></i><i class="dot" style="left:925px;top:12px;width:2px;height:2px;background:#ffe7a6;opacity:0.82"></i><i class="star" style="left:677px;top:27px;width:6px;height:6px;background:#fff8e4;opacity:0.71;transform:rotate(17deg)"></i><i class="dot" style="left:827px;top:103px;width:3px;height:3px;background:#fff;opacity:0.91"></i><i class="star" style="left:1403px;top:151px;width:7px;height:7px;background:#fff8e4;opacity:0.72;transform:rotate(2deg)"></i><i class="star" style="left:840px;top:100px;width:12px;height:12px;background:#fff;opacity:0.97;transform:rotate(37deg)"></i><i class="star" style="left:72px;top:6px;width:10px;height:10px;background:#fff8e4;opacity:0.94;transform:rotate(19deg)"></i><i class="star" style="left:1226px;top:283px;width:7px;height:7px;background:#fff8e4;opacity:0.91;transform:rotate(19deg)"></i><i class="dot" style="left:1639px;top:56px;width:2px;height:2px;background:#ffe7a6;opacity:0.84"></i><i class="star" style="left:352px;top:126px;width:18px;height:18px;background:#fff8e4;opacity:0.75;transform:rotate(36deg)"></i><i class="star" style="left:1425px;top:124px;width:22px;height:22px;background:#fff8e4;opacity:0.99;transform:rotate(4deg)"></i><i class="star" style="left:661px;top:145px;width:11px;height:11px;background:#fff8e4;opacity:0.80;transform:rotate(14deg)"></i><i class="star" style="left:905px;top:144px;width:6px;height:6px;background:#fff8e4;opacity:0.89;transform:rotate(13deg)"></i><i class="dot" style="left:409px;top:97px;width:3px;height:3px;background:#fff;opacity:0.85"></i><i class="star" style="left:66px;top:204px;width:6px;height:6px;background:#fff;opacity:0.89;transform:rotate(19deg)"></i><i class="dot" style="left:1496px;top:245px;width:5px;height:5px;background:#ffe7a6;opacity:0.95"></i><i class="dot" style="left:1593px;top:287px;width:2px;height:2px;background:#fff;opacity:0.86"></i><i class="dot" style="left:1633px;top:4px;width:2px;height:2px;background:#ffe7a6;opacity:0.73"></i><i class="dot" style="left:872px;top:66px;width:5px;height:5px;background:#ffe7a6;opacity:0.73"></i><i class="star" style="left:150px;top:10px;width:12px;height:12px;background:#fff8e4;opacity:0.92;transform:rotate(36deg)"></i><i class="dot" style="left:428px;top:186px;width:5px;height:5px;background:#ffe7a6;opacity:0.95"></i><i class="dot" style="left:1026px;top:253px;width:2px;height:2px;background:#ffe7a6;opacity:0.87"></i><i class="star" style="left:1030px;top:50px;width:11px;height:11px;background:#fff;opacity:0.74;transform:rotate(25deg)"></i><i class="dot" style="left:1161px;top:83px;width:2px;height:2px;background:#fff;opacity:0.66"></i><i class="dot" style="left:192px;top:14px;width:4px;height:4px;background:#ffe7a6;opacity:0.59"></i><i class="star" style="left:1241px;top:29px;width:9px;height:9px;background:#fff;opacity:0.81;transform:rotate(23deg)"></i><i class="star" style="left:459px;top:132px;width:8px;height:8px;background:#fff8e4;opacity:0.85;transform:rotate(16deg)"></i><i class="star" style="left:463px;top:135px;width:8px;height:8px;background:#fff8e4;opacity:0.90;transform:rotate(21deg)"></i><i class="star" style="left:309px;top:130px;width:8px;height:8px;background:#fff8e4;opacity:0.75;transform:rotate(34deg)"></i><i class="star" style="left:1615px;top:200px;width:8px;height:8px;background:#fff8e4;opacity:0.89;transform:rotate(6deg)"></i><i class="star" style="left:363px;top:112px;width:11px;height:11px;background:#fff;opacity:0.84;transform:rotate(40deg)"></i><i class="star" style="left:654px;top:126px;width:7px;height:7px;background:#fff;opacity:0.76;transform:rotate(1deg)"></i><i class="star" style="left:927px;top:126px;width:7px;height:7px;background:#fff8e4;opacity:0.79;transform:rotate(32deg)"></i><i class="dot" style="left:1764px;top:232px;width:5px;height:5px;background:#fff;opacity:0.84"></i><i class="star" style="left:1506px;top:154px;width:22px;height:22px;background:#fff8e4;opacity:0.88;transform:rotate(5deg)"></i><i class="dot" style="left:1139px;top:0px;width:5px;height:5px;background:#fff;opacity:0.77"></i><i class="star" style="left:247px;top:62px;width:9px;height:9px;background:#fff8e4;opacity:0.80;transform:rotate(33deg)"></i><i class="star" style="left:637px;top:17px;width:9px;height:9px;background:#fff8e4;opacity:0.85;transform:rotate(5deg)"></i><i class="star" style="left:1643px;top:282px;width:18px;height:18px;background:#fff;opacity:0.77;transform:rotate(39deg)"></i><i class="star" style="left:1305px;top:194px;width:7px;height:7px;background:#fff;opacity:0.93;transform:rotate(22deg)"></i><i class="dot" style="left:397px;top:23px;width:5px;height:5px;background:#fff;opacity:0.72"></i><i class="star" style="left:1579px;top:7px;width:6px;height:6px;background:#fff;opacity:0.78;transform:rotate(40deg)"></i><i class="dot" style="left:1354px;top:0px;width:5px;height:5px;background:#fff;opacity:0.76"></i><i class="dot" style="left:466px;top:125px;width:4px;height:4px;background:#ffe7a6;opacity:0.80"></i><i class="star" style="left:1585px;top:173px;width:9px;height:9px;background:#fff8e4;opacity:0.85;transform:rotate(5deg)"></i><i class="star" style="left:637px;top:134px;width:6px;height:6px;background:#fff8e4;opacity:0.86;transform:rotate(36deg)"></i><i class="star" style="left:1311px;top:148px;width:6px;height:6px;background:#fff;opacity:0.89;transform:rotate(27deg)"></i><i class="dot" style="left:200px;top:102px;width:5px;height:5px;background:#ffe7a6;opacity:0.92"></i><i class="star" style="left:488px;top:55px;width:7px;height:7px;background:#fff;opacity:0.96;transform:rotate(3deg)"></i><i class="star" style="left:1529px;top:26px;width:11px;height:11px;background:#fff8e4;opacity:0.82;transform:rotate(30deg)"></i><i class="dot" style="left:47px;top:6px;width:5px;height:5px;background:#fff;opacity:0.81"></i><i class="star" style="left:483px;top:132px;width:6px;height:6px;background:#fff8e4;opacity:0.72;transform:rotate(2deg)"></i><i class="star" style="left:378px;top:9px;width:14px;height:14px;background:#fff8e4;opacity:0.89;transform:rotate(17deg)"></i><i class="dot" style="left:526px;top:119px;width:4px;height:4px;background:#fff;opacity:0.58"></i><i class="star" style="left:1298px;top:128px;width:10px;height:10px;background:#fff;opacity:0.92;transform:rotate(12deg)"></i><i class="dot" style="left:27px;top:107px;width:4px;height:4px;background:#ffe7a6;opacity:0.57"></i><i class="dot" style="left:1259px;top:7px;width:3px;height:3px;background:#fff;opacity:0.96"></i><i class="star" style="left:693px;top:0px;width:8px;height:8px;background:#fff;opacity:0.98;transform:rotate(37deg)"></i><i class="dot" style="left:108px;top:251px;width:3px;height:3px;background:#fff;opacity:0.73"></i><i class="star" style="left:1318px;top:21px;width:9px;height:9px;background:#fff;opacity:0.88;transform:rotate(26deg)"></i><i class="dot" style="left:1045px;top:4px;width:2px;height:2px;background:#ffe7a6;opacity:0.89"></i><i class="star" style="left:445px;top:160px;width:11px;height:11px;background:#fff;opacity:0.73;transform:rotate(13deg)"></i><i class="star" style="left:746px;top:218px;width:10px;height:10px;background:#fff8e4;opacity:0.81;transform:rotate(2deg)"></i><i class="star" style="left:1625px;top:33px;width:9px;height:9px;background:#fff8e4;opacity:0.78;transform:rotate(40deg)"></i><i class="star" style="left:366px;top:58px;width:6px;height:6px;background:#fff8e4;opacity:0.88;transform:rotate(13deg)"></i><i class="star" style="left:1313px;top:11px;width:7px;height:7px;background:#fff;opacity:0.71;transform:rotate(3deg)"></i><i class="star" style="left:1337px;top:175px;width:6px;height:6px;background:#fff8e4;opacity:0.78;transform:rotate(25deg)"></i><i class="dot" style="left:1581px;top:122px;width:2px;height:2px;background:#fff;opacity:0.79"></i><i class="star" style="left:1490px;top:3px;width:10px;height:10px;background:#fff;opacity:0.91;transform:rotate(14deg)"></i><i class="star" style="left:1569px;top:79px;width:9px;height:9px;background:#fff8e4;opacity:0.92;transform:rotate(2deg)"></i><i class="star" style="left:980px;top:61px;width:6px;height:6px;background:#fff8e4;opacity:0.84;transform:rotate(22deg)"></i><i class="dot" style="left:1320px;top:136px;width:3px;height:3px;background:#ffe7a6;opacity:0.62"></i><i class="star" style="left:1468px;top:69px;width:8px;height:8px;background:#fff8e4;opacity:0.84;transform:rotate(8deg)"></i><i class="star" style="left:1384px;top:118px;width:11px;height:11px;background:#fff8e4;opacity:0.88;transform:rotate(2deg)"></i><i class="dot" style="left:1465px;top:1px;width:2px;height:2px;background:#fff;opacity:0.95"></i><i class="star" style="left:1603px;top:65px;width:7px;height:7px;background:#fff8e4;opacity:0.85;transform:rotate(39deg)"></i><i class="star" style="left:1587px;top:127px;width:7px;height:7px;background:#fff8e4;opacity:0.89;transform:rotate(16deg)"></i><i class="dot" style="left:825px;top:202px;width:3px;height:3px;background:#fff;opacity:0.99"></i><i class="dot" style="left:1195px;top:15px;width:5px;height:5px;background:#fff;opacity:0.84"></i><i class="dot" style="left:200px;top:8px;width:3px;height:3px;background:#ffe7a6;opacity:0.59"></i><i class="star" style="left:909px;top:124px;width:11px;height:11px;background:#fff;opacity:0.74;transform:rotate(24deg)"></i><i class="dot" style="left:1449px;top:185px;width:3px;height:3px;background:#fff;opacity:0.99"></i><i class="dot" style="left:672px;top:143px;width:4px;height:4px;background:#ffe7a6;opacity:0.60"></i><i class="star" style="left:700px;top:76px;width:7px;height:7px;background:#fff;opacity:0.95;transform:rotate(7deg)"></i><i class="star" style="left:851px;top:133px;width:22px;height:22px;background:#fff;opacity:1.00;transform:rotate(24deg)"></i><i class="star" style="left:1709px;top:37px;width:9px;height:9px;background:#fff;opacity:0.76;transform:rotate(34deg)"></i><i class="dot" style="left:995px;top:8px;width:2px;height:2px;background:#ffe7a6;opacity:0.83"></i><i class="dot" style="left:1668px;top:95px;width:5px;height:5px;background:#fff;opacity:0.88"></i><i class="dot" style="left:246px;top:142px;width:3px;height:3px;background:#fff;opacity:0.95"></i><i class="dot" style="left:1758px;top:88px;width:3px;height:3px;background:#ffe7a6;opacity:0.94"></i><i class="dot" style="left:1369px;top:112px;width:3px;height:3px;background:#ffe7a6;opacity:0.79"></i><i class="star" style="left:115px;top:173px;width:9px;height:9px;background:#fff;opacity:0.73;transform:rotate(33deg)"></i><i class="star" style="left:1502px;top:132px;width:11px;height:11px;background:#fff;opacity:0.70;transform:rotate(40deg)"></i><i class="dot" style="left:1332px;top:99px;width:2px;height:2px;background:#ffe7a6;opacity:0.88"></i><i class="dot" style="left:1384px;top:14px;width:3px;height:3px;background:#ffe7a6;opacity:0.68"></i><i class="dot" style="left:725px;top:12px;width:5px;height:5px;background:#fff;opacity:0.85"></i><i class="star" style="left:738px;top:39px;width:9px;height:9px;background:#fff8e4;opacity:0.90;transform:rotate(28deg)"></i><i class="dot" style="left:540px;top:108px;width:3px;height:3px;background:#fff;opacity:0.92"></i><i class="dot" style="left:1559px;top:0px;width:4px;height:4px;background:#ffe7a6;opacity:0.91"></i><i class="star" style="left:1160px;top:48px;width:16px;height:16px;background:#fff8e4;opacity:0.84;transform:rotate(20deg)"></i><i class="star" style="left:772px;top:39px;width:22px;height:22px;background:#fff;opacity:0.70;transform:rotate(18deg)"></i><i class="star" style="left:1087px;top:203px;width:9px;height:9px;background:#fff8e4;opacity:0.98;transform:rotate(4deg)"></i><i class="dot" style="left:1149px;top:117px;width:3px;height:3px;background:#fff;opacity:0.74"></i><i class="star" style="left:855px;top:109px;width:8px;height:8px;background:#fff8e4;opacity:0.86;transform:rotate(33deg)"></i><i class="star" style="left:506px;top:53px;width:8px;height:8px;background:#fff8e4;opacity:0.73;transform:rotate(18deg)"></i><i class="star" style="left:1474px;top:209px;width:7px;height:7px;background:#fff8e4;opacity:0.79;transform:rotate(24deg)"></i><i class="star" style="left:1390px;top:192px;width:8px;height:8px;background:#fff;opacity:0.97;transform:rotate(9deg)"></i><i class="star" style="left:1529px;top:59px;width:8px;height:8px;background:#fff8e4;opacity:0.90;transform:rotate(29deg)"></i><i class="star" style="left:1341px;top:226px;width:7px;height:7px;background:#fff8e4;opacity:0.73;transform:rotate(9deg)"></i><i class="dot" style="left:822px;top:115px;width:4px;height:4px;background:#ffe7a6;opacity:0.89"></i><i class="star" style="left:397px;top:35px;width:9px;height:9px;background:#fff;opacity:0.86;transform:rotate(6deg)"></i><i class="star" style="left:1409px;top:76px;width:9px;height:9px;background:#fff8e4;opacity:0.81;transform:rotate(27deg)"></i><i class="star" style="left:1049px;top:50px;width:11px;height:11px;background:#fff8e4;opacity:0.89;transform:rotate(35deg)"></i><i class="dot" style="left:1376px;top:54px;width:3px;height:3px;background:#ffe7a6;opacity:0.91"></i><i class="dot" style="left:1574px;top:256px;width:2px;height:2px;background:#fff;opacity:0.56"></i><i class="star" style="left:1666px;top:160px;width:7px;height:7px;background:#fff8e4;opacity:0.70;transform:rotate(28deg)"></i><i class="dot" style="left:256px;top:246px;width:3px;height:3px;background:#fff;opacity:0.90"></i><i class="dot" style="left:561px;top:77px;width:3px;height:3px;background:#fff;opacity:0.95"></i><i class="dot" style="left:317px;top:0px;width:4px;height:4px;background:#ffe7a6;opacity:0.97"></i><i class="star" style="left:1519px;top:5px;width:7px;height:7px;background:#fff;opacity:0.93;transform:rotate(4deg)"></i><i class="star" style="left:583px;top:92px;width:14px;height:14px;background:#fff;opacity:1.00;transform:rotate(39deg)"></i><i class="star" style="left:67px;top:222px;width:6px;height:6px;background:#fff8e4;opacity:0.85;transform:rotate(5deg)"></i><i class="star" style="left:1588px;top:36px;width:6px;height:6px;background:#fff;opacity:0.79;transform:rotate(34deg)"></i><i class="dot" style="left:1051px;top:14px;width:5px;height:5px;background:#fff;opacity:0.69"></i><i class="star" style="left:763px;top:147px;width:6px;height:6px;background:#fff;opacity:0.94;transform:rotate(13deg)"></i><i class="star" style="left:1044px;top:3px;width:22px;height:22px;background:#fff;opacity:0.84;transform:rotate(1deg)"></i><i class="star" style="left:1022px;top:7px;width:7px;height:7px;background:#fff8e4;opacity:0.73;transform:rotate(3deg)"></i><i class="star" style="left:60px;top:212px;width:6px;height:6px;background:#fff;opacity:0.89;transform:rotate(40deg)"></i><i class="star" style="left:1066px;top:29px;width:18px;height:18px;background:#fff8e4;opacity:0.82;transform:rotate(1deg)"></i><i class="star" style="left:524px;top:103px;width:9px;height:9px;background:#fff8e4;opacity:0.83;transform:rotate(26deg)"></i><i class="star" style="left:941px;top:32px;width:14px;height:14px;background:#fff8e4;opacity:0.75;transform:rotate(30deg)"></i><i class="dot" style="left:1758px;top:87px;width:2px;height:2px;background:#fff;opacity:0.95"></i><i class="star" style="left:761px;top:219px;width:8px;height:8px;background:#fff8e4;opacity:0.78;transform:rotate(13deg)"></i><i class="star" style="left:354px;top:134px;width:6px;height:6px;background:#fff8e4;opacity:0.86;transform:rotate(13deg)"></i><i class="star" style="left:1184px;top:3px;width:8px;height:8px;background:#fff8e4;opacity:0.85;transform:rotate(35deg)"></i><i class="star" style="left:328px;top:24px;width:14px;height:14px;background:#fff;opacity:0.94;transform:rotate(36deg)"></i><i class="star" style="left:1006px;top:191px;width:6px;height:6px;background:#fff8e4;opacity:0.85;transform:rotate(29deg)"></i><i class="dot" style="left:1070px;top:82px;width:2px;height:2px;background:#ffe7a6;opacity:0.56"></i><i class="star" style="left:907px;top:148px;width:7px;height:7px;background:#fff8e4;opacity:0.94;transform:rotate(6deg)"></i><i class="star" style="left:1351px;top:114px;width:11px;height:11px;background:#fff8e4;opacity:0.93;transform:rotate(21deg)"></i><i class="dot" style="left:1575px;top:9px;width:3px;height:3px;background:#ffe7a6;opacity:0.79"></i><i class="star" style="left:613px;top:37px;width:6px;height:6px;background:#fff8e4;opacity:0.98;transform:rotate(39deg)"></i><i class="dot" style="left:198px;top:15px;width:2px;height:2px;background:#fff;opacity:0.74"></i><i class="star" style="left:746px;top:250px;width:11px;height:11px;background:#fff8e4;opacity:0.96;transform:rotate(13deg)"></i><i class="star" style="left:217px;top:134px;width:11px;height:11px;background:#fff8e4;opacity:0.97;transform:rotate(16deg)"></i><i class="star" style="left:1508px;top:14px;width:11px;height:11px;background:#fff;opacity:0.75;transform:rotate(38deg)"></i><i class="dot" style="left:905px;top:125px;width:3px;height:3px;background:#fff;opacity:0.77"></i><i class="dot" style="left:979px;top:43px;width:3px;height:3px;background:#ffe7a6;opacity:0.80"></i><i class="star" style="left:630px;top:229px;width:18px;height:18px;background:#fff;opacity:0.97;transform:rotate(18deg)"></i><i class="star" style="left:482px;top:146px;width:7px;height:7px;background:#fff8e4;opacity:0.97;transform:rotate(33deg)"></i><i class="dot" style="left:802px;top:23px;width:2px;height:2px;background:#fff;opacity:0.87"></i><i class="star" style="left:854px;top:107px;width:11px;height:11px;background:#fff8e4;opacity:0.93;transform:rotate(21deg)"></i><i class="star" style="left:1427px;top:26px;width:8px;height:8px;background:#fff8e4;opacity:1.00;transform:rotate(2deg)"></i><i class="dot" style="left:549px;top:192px;width:5px;height:5px;background:#ffe7a6;opacity:0.89"></i><i class="star" style="left:1699px;top:28px;width:7px;height:7px;background:#fff;opacity:0.71;transform:rotate(0deg)"></i><i class="dot" style="left:1695px;top:103px;width:2px;height:2px;background:#ffe7a6;opacity:0.61"></i><i class="star" style="left:1190px;top:119px;width:7px;height:7px;background:#fff;opacity:0.90;transform:rotate(32deg)"></i><i class="star" style="left:929px;top:237px;width:7px;height:7px;background:#fff8e4;opacity:0.74;transform:rotate(23deg)"></i><i class="star" style="left:402px;top:13px;width:11px;height:11px;background:#fff;opacity:0.86;transform:rotate(38deg)"></i><i class="star" style="left:363px;top:145px;width:6px;height:6px;background:#fff8e4;opacity:0.73;transform:rotate(0deg)"></i><i class="star" style="left:765px;top:281px;width:7px;height:7px;background:#fff8e4;opacity:0.74;transform:rotate(38deg)"></i><i class="dot" style="left:1009px;top:147px;width:3px;height:3px;background:#fff;opacity:0.94"></i><i class="dot" style="left:998px;top:134px;width:4px;height:4px;background:#ffe7a6;opacity:0.94"></i><i class="dot" style="left:1718px;top:223px;width:3px;height:3px;background:#ffe7a6;opacity:0.67"></i><i class="star" style="left:816px;top:149px;width:7px;height:7px;background:#fff8e4;opacity:0.96;transform:rotate(25deg)"></i><i class="star" style="left:107px;top:179px;width:9px;height:9px;background:#fff8e4;opacity:0.72;transform:rotate(22deg)"></i><i class="star" style="left:1385px;top:224px;width:6px;height:6px;background:#fff;opacity:0.97;transform:rotate(39deg)"></i><i class="dot" style="left:334px;top:34px;width:3px;height:3px;background:#fff;opacity:0.72"></i><i class="star" style="left:863px;top:196px;width:12px;height:12px;background:#fff;opacity:0.81;transform:rotate(37deg)"></i><i class="dot" style="left:1559px;top:216px;width:3px;height:3px;background:#ffe7a6;opacity:0.72"></i><i class="dot" style="left:750px;top:109px;width:2px;height:2px;background:#fff;opacity:0.96"></i><i class="star" style="left:864px;top:206px;width:8px;height:8px;background:#fff;opacity:0.71;transform:rotate(16deg)"></i><i class="dot" style="left:924px;top:3px;width:2px;height:2px;background:#ffe7a6;opacity:0.59"></i><i class="dot" style="left:804px;top:13px;width:3px;height:3px;background:#ffe7a6;opacity:0.81"></i><i class="star" style="left:1237px;top:84px;width:9px;height:9px;background:#fff8e4;opacity:0.77;transform:rotate(17deg)"></i><i class="star" style="left:394px;top:72px;width:8px;height:8px;background:#fff8e4;opacity:0.94;transform:rotate(1deg)"></i><i class="dot" style="left:841px;top:98px;width:3px;height:3px;background:#fff;opacity:0.66"></i><i class="star" style="left:800px;top:22px;width:7px;height:7px;background:#fff8e4;opacity:0.85;transform:rotate(33deg)"></i><i class="dot" style="left:1708px;top:40px;width:5px;height:5px;background:#ffe7a6;opacity:0.62"></i><i class="star" style="left:937px;top:66px;width:6px;height:6px;background:#fff8e4;opacity:0.89;transform:rotate(23deg)"></i><i class="dot" style="left:768px;top:204px;width:2px;height:2px;background:#ffe7a6;opacity:0.87"></i><i class="star" style="left:1022px;top:125px;width:7px;height:7px;background:#fff;opacity:0.86;transform:rotate(13deg)"></i><i class="star" style="left:1481px;top:2px;width:8px;height:8px;background:#fff;opacity:0.79;transform:rotate(15deg)"></i><i class="star" style="left:1234px;top:32px;width:9px;height:9px;background:#fff;opacity:0.81;transform:rotate(36deg)"></i><i class="star" style="left:379px;top:197px;width:8px;height:8px;background:#fff;opacity:0.80;transform:rotate(31deg)"></i><i class="star" style="left:267px;top:140px;width:7px;height:7px;background:#fff8e4;opacity:0.78;transform:rotate(18deg)"></i><i class="star" style="left:820px;top:125px;width:8px;height:8px;background:#fff8e4;opacity:0.85;transform:rotate(5deg)"></i><i class="dot" style="left:1390px;top:26px;width:5px;height:5px;background:#ffe7a6;opacity:0.60"></i><i class="star" style="left:897px;top:278px;width:6px;height:6px;background:#fff8e4;opacity:0.77;transform:rotate(18deg)"></i><i class="star" style="left:627px;top:157px;width:22px;height:22px;background:#fff8e4;opacity:0.74;transform:rotate(33deg)"></i><i class="dot" style="left:1094px;top:113px;width:2px;height:2px;background:#ffe7a6;opacity:0.92"></i><i class="star" style="left:968px;top:129px;width:7px;height:7px;background:#fff8e4;opacity:0.75;transform:rotate(20deg)"></i><i class="star" style="left:1540px;top:133px;width:6px;height:6px;background:#fff;opacity:0.72;transform:rotate(1deg)"></i><i class="star" style="left:564px;top:10px;width:8px;height:8px;background:#fff8e4;opacity:0.86;transform:rotate(7deg)"></i><i class="star" style="left:1646px;top:171px;width:10px;height:10px;background:#fff8e4;opacity:0.83;transform:rotate(39deg)"></i><i class="star" style="left:119px;top:49px;width:9px;height:9px;background:#fff;opacity:0.90;transform:rotate(24deg)"></i><i class="dot" style="left:1475px;top:179px;width:3px;height:3px;background:#fff;opacity:0.58"></i><i class="star" style="left:1291px;top:192px;width:8px;height:8px;background:#fff8e4;opacity:0.84;transform:rotate(13deg)"></i><i class="star" style="left:415px;top:22px;width:10px;height:10px;background:#fff;opacity:0.73;transform:rotate(26deg)"></i><i class="dot" style="left:1641px;top:133px;width:5px;height:5px;background:#fff;opacity:0.57"></i><i class="star" style="left:1691px;top:285px;width:8px;height:8px;background:#fff8e4;opacity:0.81;transform:rotate(17deg)"></i><i class="dot" style="left:304px;top:0px;width:3px;height:3px;background:#fff;opacity:0.61"></i><i class="star" style="left:1553px;top:115px;width:11px;height:11px;background:#fff;opacity:0.97;transform:rotate(9deg)"></i><i class="star" style="left:834px;top:47px;width:11px;height:11px;background:#fff8e4;opacity:0.73;transform:rotate(18deg)"></i><i class="dot" style="left:1240px;top:165px;width:3px;height:3px;background:#ffe7a6;opacity:0.58"></i><i class="star" style="left:819px;top:59px;width:11px;height:11px;background:#fff8e4;opacity:0.81;transform:rotate(14deg)"></i><i class="star" style="left:1725px;top:3px;width:9px;height:9px;background:#fff8e4;opacity:0.75;transform:rotate(0deg)"></i><i class="dot" style="left:794px;top:56px;width:2px;height:2px;background:#ffe7a6;opacity:0.65"></i><i class="star" style="left:1750px;top:133px;width:9px;height:9px;background:#fff8e4;opacity:0.99;transform:rotate(17deg)"></i><i class="dot" style="left:1689px;top:67px;width:2px;height:2px;background:#fff;opacity:0.62"></i><i class="star" style="left:714px;top:116px;width:14px;height:14px;background:#fff8e4;opacity:0.71;transform:rotate(6deg)"></i><i class="star" style="left:981px;top:17px;width:9px;height:9px;background:#fff8e4;opacity:0.89;transform:rotate(11deg)"></i><i class="star" style="left:1471px;top:10px;width:9px;height:9px;background:#fff;opacity:0.92;transform:rotate(35deg)"></i><i class="dot" style="left:847px;top:123px;width:3px;height:3px;background:#ffe7a6;opacity:0.91"></i><i class="star" style="left:1532px;top:52px;width:7px;height:7px;background:#fff8e4;opacity:0.81;transform:rotate(6deg)"></i><i class="star" style="left:1153px;top:15px;width:11px;height:11px;background:#fff8e4;opacity:0.90;transform:rotate(1deg)"></i><i class="dot" style="left:350px;top:149px;width:3px;height:3px;background:#fff;opacity:0.64"></i><i class="dot" style="left:422px;top:123px;width:2px;height:2px;background:#fff;opacity:0.83"></i><i class="dot" style="left:1046px;top:193px;width:2px;height:2px;background:#fff;opacity:0.57"></i><i class="dot" style="left:146px;top:23px;width:3px;height:3px;background:#ffe7a6;opacity:0.77"></i><i class="star" style="left:1315px;top:213px;width:8px;height:8px;background:#fff8e4;opacity:0.95;transform:rotate(24deg)"></i><i class="star" style="left:988px;top:127px;width:16px;height:16px;background:#fff;opacity:0.71;transform:rotate(2deg)"></i><i class="star" style="left:907px;top:53px;width:8px;height:8px;background:#fff8e4;opacity:0.97;transform:rotate(33deg)"></i><i class="dot" style="left:1409px;top:61px;width:2px;height:2px;background:#fff;opacity:0.57"></i><i class="dot" style="left:1007px;top:127px;width:5px;height:5px;background:#fff;opacity:0.69"></i><i class="star" style="left:846px;top:223px;width:6px;height:6px;background:#fff;opacity:0.96;transform:rotate(17deg)"></i><i class="star" style="left:903px;top:127px;width:12px;height:12px;background:#fff;opacity:0.86;transform:rotate(17deg)"></i><i class="star" style="left:705px;top:200px;width:7px;height:7px;background:#fff8e4;opacity:0.76;transform:rotate(29deg)"></i><i class="dot" style="left:1731px;top:203px;width:2px;height:2px;background:#fff;opacity:0.91"></i><i class="star" style="left:480px;top:191px;width:18px;height:18px;background:#fff8e4;opacity:0.86;transform:rotate(26deg)"></i><i class="dot" style="left:1347px;top:126px;width:5px;height:5px;background:#fff;opacity:0.88"></i><i class="star" style="left:954px;top:40px;width:7px;height:7px;background:#fff8e4;opacity:0.79;transform:rotate(36deg)"></i><i class="star" style="left:110px;top:298px;width:11px;height:11px;background:#fff8e4;opacity:0.88;transform:rotate(17deg)"></i><i class="star" style="left:1062px;top:103px;width:7px;height:7px;background:#fff;opacity:0.76;transform:rotate(23deg)"></i><i class="star" style="left:221px;top:237px;width:8px;height:8px;background:#fff;opacity:0.96;transform:rotate(10deg)"></i><i class="star" style="left:169px;top:35px;width:9px;height:9px;background:#fff;opacity:0.84;transform:rotate(18deg)"></i><i class="star" style="left:397px;top:208px;width:11px;height:11px;background:#fff8e4;opacity:0.94;transform:rotate(21deg)"></i><i class="dot" style="left:985px;top:126px;width:4px;height:4px;background:#fff;opacity:0.82"></i><i class="dot" style="left:1109px;top:110px;width:3px;height:3px;background:#fff;opacity:0.85"></i><i class="star" style="left:179px;top:260px;width:8px;height:8px;background:#fff;opacity:0.96;transform:rotate(8deg)"></i><i class="star" style="left:1465px;top:91px;width:8px;height:8px;background:#fff;opacity:0.99;transform:rotate(13deg)"></i><i class="star" style="left:808px;top:175px;width:6px;height:6px;background:#fff8e4;opacity:1.00;transform:rotate(34deg)"></i><i class="dot" style="left:133px;top:236px;width:3px;height:3px;background:#ffe7a6;opacity:0.96"></i><i class="dot" style="left:322px;top:11px;width:2px;height:2px;background:#fff;opacity:0.91"></i>
+  <div class="orb" style="left:80px;top:240px;width:260px;height:260px;background:rgba(190,24,36,.20)"></div><div class="orb" style="left:1680px;top:230px;width:280px;height:280px;background:rgba(28,64,190,.18)"></div><div class="orb" style="left:160px;top:620px;width:180px;height:180px;background:rgba(170,40,110,.10)"></div><div class="orb" style="left:1600px;top:680px;width:200px;height:200px;background:rgba(190,150,40,.10)"></div>
+  <div class="orn" style="left:-40px;width:136px"><div class="string" style="height:18px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g0" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffe0e0"/>
+          <stop offset="16%" stop-color="#ff3b3b"/>
+          <stop offset="52%" stop-color="#d1061c"/>
+          <stop offset="100%" stop-color="#4c000c"/>
+        </radialGradient>
+        <linearGradient id="c0" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c0)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c0)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g0)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:112px;width:54px"><div class="string" style="height:0px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g1" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="16%" stop-color="#ffe38a"/>
+          <stop offset="52%" stop-color="#e2ae28"/>
+          <stop offset="100%" stop-color="#7a5810"/>
+        </radialGradient>
+        <linearGradient id="c1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c1)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c1)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g1)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:6px;width:82px"><div class="string" style="height:158px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g2" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#d4e2ff"/>
+          <stop offset="16%" stop-color="#4060d8"/>
+          <stop offset="52%" stop-color="#1a2878"/>
+          <stop offset="100%" stop-color="#080818"/>
+        </radialGradient>
+        <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c2)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c2)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g2)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:136px;width:44px"><div class="string" style="height:108px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g3" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#e4ffd8"/>
+          <stop offset="16%" stop-color="#62e05a"/>
+          <stop offset="52%" stop-color="#168c22"/>
+          <stop offset="100%" stop-color="#04300c"/>
+        </radialGradient>
+        <linearGradient id="c3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c3)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c3)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g3)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:12px;width:70px"><div class="string" style="height:318px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g4" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#f6e2ff"/>
+          <stop offset="16%" stop-color="#c56bff"/>
+          <stop offset="52%" stop-color="#6c1aaa"/>
+          <stop offset="100%" stop-color="#220838"/>
+        </radialGradient>
+        <linearGradient id="c4" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c4)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c4)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g4)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:128px;width:38px"><div class="string" style="height:292px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g5" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffe0f0"/>
+          <stop offset="16%" stop-color="#ff6eb4"/>
+          <stop offset="52%" stop-color="#d01870"/>
+          <stop offset="100%" stop-color="#4c0a2c"/>
+        </radialGradient>
+        <linearGradient id="c5" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c5)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c5)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g5)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:4px;width:86px"><div class="string" style="height:500px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g6" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="16%" stop-color="#ffe38a"/>
+          <stop offset="52%" stop-color="#e2ae28"/>
+          <stop offset="100%" stop-color="#7a5810"/>
+        </radialGradient>
+        <linearGradient id="c6" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c6)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c6)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g6)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:118px;width:50px"><div class="string" style="height:590px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g7" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffd4dc"/>
+          <stop offset="16%" stop-color="#c41840"/>
+          <stop offset="52%" stop-color="#7a1028"/>
+          <stop offset="100%" stop-color="#2c0610"/>
+        </radialGradient>
+        <linearGradient id="c7" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c7)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c7)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g7)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1656px;width:142px"><div class="string" style="height:12px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g8" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffe0e0"/>
+          <stop offset="16%" stop-color="#ff3b3b"/>
+          <stop offset="52%" stop-color="#d1061c"/>
+          <stop offset="100%" stop-color="#4c000c"/>
+        </radialGradient>
+        <linearGradient id="c8" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c8)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c8)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g8)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1536px;width:60px"><div class="string" style="height:0px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g9" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#e4f0ff"/>
+          <stop offset="16%" stop-color="#5aa2ff"/>
+          <stop offset="52%" stop-color="#1c4ec4"/>
+          <stop offset="100%" stop-color="#071430"/>
+        </radialGradient>
+        <linearGradient id="c9" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c9)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c9)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g9)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1672px;width:78px"><div class="string" style="height:168px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g10" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="16%" stop-color="#ffe38a"/>
+          <stop offset="52%" stop-color="#e2ae28"/>
+          <stop offset="100%" stop-color="#7a5810"/>
+        </radialGradient>
+        <linearGradient id="c10" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c10)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c10)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g10)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1544px;width:42px"><div class="string" style="height:150px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g11" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#f6e2ff"/>
+          <stop offset="16%" stop-color="#c56bff"/>
+          <stop offset="52%" stop-color="#6c1aaa"/>
+          <stop offset="100%" stop-color="#220838"/>
+        </radialGradient>
+        <linearGradient id="c11" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c11)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c11)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g11)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1684px;width:64px"><div class="string" style="height:348px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g12" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#e4ffd8"/>
+          <stop offset="16%" stop-color="#62e05a"/>
+          <stop offset="52%" stop-color="#168c22"/>
+          <stop offset="100%" stop-color="#04300c"/>
+        </radialGradient>
+        <linearGradient id="c12" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c12)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c12)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g12)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1552px;width:40px"><div class="string" style="height:372px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g13" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffe0f0"/>
+          <stop offset="16%" stop-color="#ff6eb4"/>
+          <stop offset="52%" stop-color="#d01870"/>
+          <stop offset="100%" stop-color="#4c0a2c"/>
+        </radialGradient>
+        <linearGradient id="c13" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c13)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c13)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g13)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1664px;width:88px"><div class="string" style="height:530px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g14" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffd4dc"/>
+          <stop offset="16%" stop-color="#c41840"/>
+          <stop offset="52%" stop-color="#7a1028"/>
+          <stop offset="100%" stop-color="#2c0610"/>
+        </radialGradient>
+        <linearGradient id="c14" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c14)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c14)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g14)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1540px;width:48px"><div class="string" style="height:610px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g15" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#d4e2ff"/>
+          <stop offset="16%" stop-color="#4060d8"/>
+          <stop offset="52%" stop-color="#1a2878"/>
+          <stop offset="100%" stop-color="#080818"/>
+        </radialGradient>
+        <linearGradient id="c15" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c15)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c15)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g15)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:492px;width:44px"><div class="string" style="height:6px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g16" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#e4ffd8"/>
+          <stop offset="16%" stop-color="#62e05a"/>
+          <stop offset="52%" stop-color="#168c22"/>
+          <stop offset="100%" stop-color="#04300c"/>
+        </radialGradient>
+        <linearGradient id="c16" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c16)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c16)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g16)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:812px;width:52px"><div class="string" style="height:0px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g17" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="16%" stop-color="#ffe38a"/>
+          <stop offset="52%" stop-color="#e2ae28"/>
+          <stop offset="100%" stop-color="#7a5810"/>
+        </radialGradient>
+        <linearGradient id="c17" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c17)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c17)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g17)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:1156px;width:42px"><div class="string" style="height:10px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g18" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#e4f0ff"/>
+          <stop offset="16%" stop-color="#5aa2ff"/>
+          <stop offset="52%" stop-color="#1c4ec4"/>
+          <stop offset="100%" stop-color="#071430"/>
+        </radialGradient>
+        <linearGradient id="c18" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c18)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c18)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g18)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:648px;width:32px"><div class="string" style="height:22px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g19" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffe0e0"/>
+          <stop offset="16%" stop-color="#ff3b3b"/>
+          <stop offset="52%" stop-color="#d1061c"/>
+          <stop offset="100%" stop-color="#4c000c"/>
+        </radialGradient>
+        <linearGradient id="c19" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c19)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c19)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g19)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div><div class="orn" style="left:990px;width:36px"><div class="string" style="height:4px"></div><svg class="ball" viewBox="0 0 100 122" aria-hidden="true">
+      <defs>
+        <radialGradient id="g20" cx="36%" cy="32%" r="70%">
+          <stop offset="0%" stop-color="#ffe0f0"/>
+          <stop offset="16%" stop-color="#ff6eb4"/>
+          <stop offset="52%" stop-color="#d01870"/>
+          <stop offset="100%" stop-color="#4c0a2c"/>
+        </radialGradient>
+        <linearGradient id="c20" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="40%" stop-color="#f0d078"/>
+          <stop offset="100%" stop-color="#8d6820"/>
+        </linearGradient>
+      </defs>
+      <rect x="47" y="0" width="6" height="12" rx="1" fill="url(#c20)"/>
+      <path d="M36 12 h28 l-3 9 h-22 z" fill="url(#c20)"/>
+      <rect x="40" y="20" width="20" height="5" rx="1.2" fill="#d4b15a"/>
+      <circle cx="50" cy="72" r="42" fill="url(#g20)"/>
+      <ellipse cx="34" cy="54" rx="14" ry="8" fill="#fff" opacity="0.8"/>
+      <ellipse cx="29" cy="52" rx="4.2" ry="2.4" fill="#fff"/>
+    </svg></div>
+  <div class="content">
+    <div class="titleblock">
+      <h1>CHRISTMAS EVENT</h1>
+      <div class="rule"></div>
+    </div>
+    <p class="dates">12/24<span>[THU]</span>, 25<span>[FRI]</span>, 26<span>[SAT]</span></p>
+    <div class="badge">1 set 60min</div>
+    <p class="perk">★ドリンク又はフード付★<span class="note">（指名料・税・サービス料込）</span></p>
+    <p class="hero">クリスマスイベント開催</p>
+  </div>
+  <footer>
+    <div class="brand">
+      <div class="cats">GIRL'S BAR ROUNGE PUB SNACK</div>
+      <div class="shop">Four Seasons</div>
+    </div>
+    <div class="contact">
+      <div class="addr">神奈川県厚木市中町3-1-17 プティ厚木ビル3F</div>
+      <div class="tel">TEL.046-204-6128</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
