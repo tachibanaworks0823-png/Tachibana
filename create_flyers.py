@@ -1139,7 +1139,7 @@ def main() -> None:
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for old in OUT_DIR.glob("*"):
-        if old.suffix.lower() in {".png", ".pdf"}:
+        if old.suffix.lower() == ".png":
             old.unlink()
     check_glyphs()
     saved: list[tuple[Path, str]] = []
