@@ -51,6 +51,9 @@ FONT_FILES = {
     "cinzel": "cinzel-500.ttf",
     "cinzel_b": "cinzel-700.ttf",
     "script": "vibes.ttf",
+    "maru": "maru-500.ttf",
+    "maru_b": "maru-700.ttf",
+    "maru_black": "maru-900.ttf",
 }
 
 
@@ -570,20 +573,8 @@ def paper_bg() -> Image.Image:
 
 
 # ---------------------------------------------------------------------------
-# 10 flyers — cute Christmas event
+# ガルバ向け・かわいいクリスマスイベント
 # ---------------------------------------------------------------------------
-
-PINK = (232, 98, 132, 255)
-PINK_SOFT = (255, 186, 204, 255)
-ROSE = (168, 64, 96, 255)
-INK = (98, 52, 68, 255)
-WHITE = (255, 255, 255, 255)
-MINT = (78, 168, 146, 255)
-MINT_DEEP = (46, 122, 108, 255)
-LAV = (132, 104, 186, 255)
-PEACH = (214, 96, 86, 255)
-SKY = (58, 112, 168, 255)
-
 
 def heart_image(size: int, fill) -> Image.Image:
     scale = 4
@@ -597,380 +588,507 @@ def heart_image(size: int, fill) -> Image.Image:
         y = -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))
         pts.append((s / 2 + x * s / 42, s * 0.54 + y * s / 42))
     d.polygon(pts, fill=fill)
-    out = im.resize((size, size), Image.Resampling.LANCZOS)
-    return crop_alpha(out, 0)
+    return crop_alpha(im.resize((size, size), Image.Resampling.LANCZOS), 0)
 
 
-def event_title(size: int, fill, gap: int | None = None) -> Image.Image:
-    gap = u(2) if gap is None else gap
+HOT = (255, 77, 141, 255)
+HOT_DEEP = (214, 40, 104, 255)
+BUBBLE = (255, 143, 186, 255)
+ROSE = (176, 48, 96, 255)
+INK = (92, 42, 62, 255)
+WHITE = (255, 255, 255, 255)
+CREAM = (255, 248, 244, 255)
+RED = (220, 48, 72, 255)
+MINT = (255, 255, 255, 255)
+LAV = (168, 120, 214, 255)
+TEAL = (64, 168, 156, 255)
+
+
+def outlined(fill_im: Image.Image, line_im: Image.Image, radius: int) -> Image.Image:
+    pad = max(1, radius)
+    canvas = Image.new("RGBA", (fill_im.width + pad * 2, fill_im.height + pad * 2), (0, 0, 0, 0))
+    for deg in range(0, 360, 30):
+        dx = int(round(math.cos(math.radians(deg)) * radius))
+        dy = int(round(math.sin(math.radians(deg)) * radius))
+        canvas.alpha_composite(line_im, (pad + dx, pad + dy))
+    canvas.alpha_composite(fill_im, (pad, pad))
+    return canvas
+
+
+def maru_line(text: str, size: int, fill, outline=None, stroke: int = 0, tracking: int = 0) -> Image.Image:
+    im = render(text, "maru_black", size, fill, tracking=tracking, features=LINING)
+    if outline is None or stroke <= 0:
+        return im
+    back = render(text, "maru_black", size, outline, tracking=tracking, features=LINING)
+    return outlined(im, back, stroke)
+
+
+def event_title(size: int, fill, outline, stroke: int) -> Image.Image:
     return column(
         [
-            render("クリスマス", "gothic_black", size, fill, tracking=u(1)),
-            gap,
-            render("イベント", "gothic_black", size, fill, tracking=u(4)),
+            maru_line("クリスマス", size, fill, outline, stroke, tracking=u(1)),
+            u(0),
+            maru_line("イベント", size, fill, outline, stroke, tracking=u(6)),
         ]
     )
 
 
-def offer_pill(bg, fg, size=34) -> Image.Image:
-    return pill(
-        render("オードブルあり", "gothic_black", u(size), fg, tracking=u(2)),
-        bg,
-        bg,
-        u(40),
-        u(16),
+def tile_hearts(base: Image.Image, color, step: int, heart: int) -> None:
+    glyph = heart_image(heart, color)
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    row_i = 0
+    y = 0
+    while y < H:
+        shift = step // 2 if row_i % 2 else 0
+        x = -step + shift
+        while x < W:
+            layer.alpha_composite(glyph, (x, y))
+            x += step
+        y += step
+        row_i += 1
+    base.alpha_composite(layer)
+
+
+def polka(base: Image.Image, color, step: int, radius: int) -> None:
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    row_i = 0
+    y = step // 2
+    while y < H:
+        shift = step // 2 if row_i % 2 else 0
+        x = shift
+        while x < W:
+            d.ellipse((x - radius, y - radius, x + radius, y + radius), fill=color)
+            x += step
+        y += step
+        row_i += 1
+    base.alpha_composite(layer)
+
+
+def gingham(base: Image.Image, color, cell: int) -> None:
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for y in range(0, H, cell):
+        for x in range(0, W, cell):
+            if ((x // cell) + (y // cell)) % 2 == 0:
+                d.rectangle((x, y, x + cell, y + cell), fill=color)
+    base.alpha_composite(layer)
+
+
+def sparkle(size: int, color) -> Image.Image:
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = size / 2
+    arm = size * 0.46
+    waist = max(1.5, size * 0.07)
+    d.polygon(
+        [
+            (c, c - arm),
+            (c + waist, c - waist),
+            (c + arm, c),
+            (c + waist, c + waist),
+            (c, c + arm),
+            (c - waist, c + waist),
+            (c - arm, c),
+            (c - waist, c - waist),
+        ],
+        fill=color,
     )
+    return im
 
 
-def date_bubbles(fill, num_c, dow_c, diameter: int) -> Image.Image:
-    bubbles = []
+def scatter_sparkles(base: Image.Image, color, n: int, seed: int, rmin: int, rmax: int) -> None:
+    rng = random.Random(seed)
+    for _ in range(n):
+        s = rng.randint(rmin, rmax)
+        im = sparkle(s, color)
+        blit(base, im, rng.randint(0, W - s), rng.randint(0, H - s), quiet=True)
+
+
+def _down(im: Image.Image, w: int, h: int) -> Image.Image:
+    return im.resize((w, h), Image.Resampling.LANCZOS)
+
+
+def _eyes(d, cx, cy, scale, ink):
+    ew, eh = int(scale * 0.09), int(scale * 0.12)
+    gap = int(scale * 0.13)
+    for side in (-1, 1):
+        x = cx + side * gap - ew // 2
+        d.ellipse((x, cy - eh // 2, x + ew, cy + eh // 2), fill=ink)
+        d.ellipse((x + ew * 0.45, cy - eh * 0.28, x + ew * 0.78, cy - eh * 0.02), fill=WHITE)
+
+
+def _blush(d, cx, cy, scale, color):
+    r = int(scale * 0.07)
+    gap = int(scale * 0.24)
+    for side in (-1, 1):
+        x = cx + side * gap
+        d.ellipse((x - r, cy - r // 2, x + r, cy + r), fill=color)
+
+
+def bunny(height: int, fur, inner, hat_red, with_hat=True) -> Image.Image:
+    s = max(height * 2, 200)
+    im = Image.new("RGBA", (s, int(s * 1.05)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ink = (72, 42, 54, 255)
+    ear_w, ear_h = int(s * 0.20), int(s * 0.46)
+    for cx in (int(s * 0.30), int(s * 0.70)):
+        d.ellipse((cx - ear_w // 2, int(s * 0.02), cx + ear_w // 2, int(s * 0.02) + ear_h), fill=fur)
+        iw = int(ear_w * 0.46)
+        d.ellipse(
+            (cx - iw // 2, int(s * 0.10), cx + iw // 2, int(s * 0.10) + int(ear_h * 0.62)),
+            fill=inner,
+        )
+    head = (int(s * 0.08), int(s * 0.30), int(s * 0.92), int(s * 0.98))
+    d.ellipse(head, fill=fur)
+    cx, cy = s // 2, int(s * 0.60)
+    _eyes(d, cx, int(s * 0.58), s, ink)
+    d.ellipse((cx - int(s * 0.035), int(s * 0.66), cx + int(s * 0.035), int(s * 0.71)), fill=inner)
+    d.arc((cx - int(s * 0.07), int(s * 0.68), cx + int(s * 0.07), int(s * 0.78)), 20, 160, fill=ink, width=max(3, s // 80))
+    _blush(d, cx, int(s * 0.72), s, (255, 150, 180, 150))
+    if with_hat:
+        d.ellipse((int(s * 0.18), int(s * 0.30), int(s * 0.82), int(s * 0.48)), fill=WHITE)
+        d.polygon(
+            [(int(s * 0.24), int(s * 0.38)), (int(s * 0.70), int(s * 0.34)), (int(s * 0.86), int(s * 0.02))],
+            fill=hat_red,
+        )
+        d.ellipse((int(s * 0.74), int(s * 0.00), int(s * 0.96), int(s * 0.16)), fill=WHITE)
+    out = _down(im, int(height / 1.05), height)
+    return crop_alpha(out, 1)
+
+
+def kitty(height: int, fur, inner, nose) -> Image.Image:
+    s = max(height * 2, 200)
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ink = (72, 42, 54, 255)
+    d.polygon([(int(s * 0.18), int(s * 0.34)), (int(s * 0.08), int(s * 0.08)), (int(s * 0.40), int(s * 0.22))], fill=fur)
+    d.polygon([(int(s * 0.82), int(s * 0.34)), (int(s * 0.92), int(s * 0.08)), (int(s * 0.60), int(s * 0.22))], fill=fur)
+    d.polygon([(int(s * 0.20), int(s * 0.30)), (int(s * 0.14), int(s * 0.14)), (int(s * 0.36), int(s * 0.24))], fill=inner)
+    d.polygon([(int(s * 0.80), int(s * 0.30)), (int(s * 0.86), int(s * 0.14)), (int(s * 0.64), int(s * 0.24))], fill=inner)
+    d.ellipse((int(s * 0.10), int(s * 0.22), int(s * 0.90), int(s * 0.96)), fill=fur)
+    cx = s // 2
+    _eyes(d, cx, int(s * 0.52), s, ink)
+    d.polygon(
+        [(cx, int(s * 0.60)), (cx - int(s * 0.04), int(s * 0.66)), (cx + int(s * 0.04), int(s * 0.66))],
+        fill=nose,
+    )
+    d.arc((cx - int(s * 0.08), int(s * 0.64), cx + int(s * 0.08), int(s * 0.76)), 15, 165, fill=ink, width=max(3, s // 80))
+    _blush(d, cx, int(s * 0.68), s, (255, 150, 180, 140))
+    whisker = ink[:3] + (180,)
+    for side in (-1, 1):
+        y0 = int(s * 0.66)
+        x0 = cx + side * int(s * 0.08)
+        x1 = cx + side * int(s * 0.40)
+        d.line((x0, y0, x1, y0 - int(s * 0.05)), fill=whisker, width=max(2, s // 120))
+        d.line((x0, y0 + int(s * 0.03), x1, y0 + int(s * 0.04)), fill=whisker, width=max(2, s // 120))
+    out = _down(im, height, height)
+    return crop_alpha(out, 1)
+
+
+def bear(height: int, fur, snout, inner) -> Image.Image:
+    s = max(height * 2, 200)
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ink = (72, 42, 54, 255)
+    er = int(s * 0.16)
+    for cx in (int(s * 0.24), int(s * 0.76)):
+        d.ellipse((cx - er, int(s * 0.08), cx + er, int(s * 0.08) + er * 2), fill=fur)
+        ir = int(er * 0.55)
+        d.ellipse((cx - ir, int(s * 0.14), cx + ir, int(s * 0.14) + ir * 2), fill=inner)
+    d.ellipse((int(s * 0.10), int(s * 0.20), int(s * 0.90), int(s * 0.96)), fill=fur)
+    cx = s // 2
+    d.ellipse((int(s * 0.30), int(s * 0.52), int(s * 0.70), int(s * 0.84)), fill=snout)
+    _eyes(d, cx, int(s * 0.46), s, ink)
+    d.ellipse((cx - int(s * 0.045), int(s * 0.58), cx + int(s * 0.045), int(s * 0.66)), fill=inner)
+    d.arc((cx - int(s * 0.07), int(s * 0.64), cx + int(s * 0.07), int(s * 0.74)), 10, 170, fill=ink, width=max(3, s // 80))
+    _blush(d, cx, int(s * 0.62), s, (255, 150, 180, 120))
+    out = _down(im, height, height)
+    return crop_alpha(out, 1)
+
+
+def bow(width: int, color, knot) -> Image.Image:
+    h = int(width * 0.62)
+    scale = 3
+    im = Image.new("RGBA", (width * scale, h * scale), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    w, hh = im.size
+    cy = hh // 2
+    loop_w = int(w * 0.42)
+    d.ellipse((0, int(hh * 0.08), loop_w, hh - int(hh * 0.08)), fill=color)
+    d.ellipse((w - loop_w, int(hh * 0.08), w - 1, hh - int(hh * 0.08)), fill=color)
+    d.polygon([(int(w * 0.18), cy), (int(w * 0.02), hh - 2), (int(w * 0.28), int(hh * 0.72))], fill=color)
+    d.polygon([(int(w * 0.82), cy), (w - int(w * 0.02), hh - 2), (int(w * 0.72), int(hh * 0.72))], fill=color)
+    kw = int(w * 0.16)
+    d.ellipse((w // 2 - kw // 2, cy - kw // 2, w // 2 + kw // 2, cy + kw // 2), fill=knot)
+    return crop_alpha(_down(im, width, h), 1)
+
+
+def date_chips(bg, fg, outline=None) -> Image.Image:
+    chips = []
     for md, jp, _en in DATES:
-        m, d = md.split(".")
-        label = column(
+        day = str(int(md.split(".")[1]))
+        block = column(
             [
-                render(f"{int(m)}/{int(d)}", "gothic_black", u(34), num_c, features=LINING),
-                u(2),
-                render(jp, "gothic_b", u(26), dow_c),
+                maru_line(f"12/{day}", u(52), fg),
+                u(0),
+                maru_line(jp, u(36), fg),
             ]
         )
-        bub = Image.new("RGBA", (diameter, diameter), (0, 0, 0, 0))
-        ImageDraw.Draw(bub).ellipse((3, 3, diameter - 4, diameter - 4), fill=fill)
-        bub.alpha_composite(label, ((diameter - label.width) // 2, (diameter - label.height) // 2))
-        bubbles.append(bub)
-    return row(bubbles, u(24))
+        pad_x, pad_y = u(34), u(16)
+        w, h = block.width + pad_x * 2, block.height + pad_y * 2
+        chip = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0))
+        d = ImageDraw.Draw(chip)
+        if outline:
+            d.rounded_rectangle((1, 1, w + 6, h + 6), radius=(h + 6) // 2, fill=outline)
+        d.rounded_rectangle((4, 4, w + 3, h + 3), radius=h // 2, fill=bg)
+        chip.alpha_composite(block, ((chip.width - block.width) // 2, (chip.height - block.height) // 2))
+        chips.append(chip)
+    return row(chips, u(14))
 
 
-def scatter_hearts(base, color, n, seed, rmin, rmax) -> None:
-    rng = random.Random(seed)
-    for _ in range(n):
-        r = rng.randint(rmin, rmax)
-        im = heart_image(r, color)
-        x = rng.randint(-20, W - 10)
-        y = rng.randint(-20, H - 10)
-        blit(base, im, x, y, quiet=True)
-
-
-def scatter_stars(base, color, n, seed, rmin, rmax) -> None:
-    rng = random.Random(seed)
-    for _ in range(n):
-        r = rng.randint(rmin, rmax)
-        im = star_image(r, max(3, r // 2), color)
-        blit(base, im, rng.randint(0, W), rng.randint(0, H), quiet=True)
-
-
-def round_frame(base, margin, radius, color, width=4) -> None:
+def offer_banner(base: Image.Image, color, fg) -> None:
+    band = u(210)
     d = ImageDraw.Draw(base)
-    d.rounded_rectangle(
-        (margin, margin, W - 1 - margin, H - 1 - margin),
-        radius=radius,
-        outline=color,
-        width=width,
-    )
+    top = H - band
+    d.rectangle((0, top + u(28), W, H), fill=color)
+    r = u(26)
+    x = -r
+    while x < W + r:
+        d.ellipse((x, top, x + r * 2, top + r * 2), fill=color)
+        x += r * 2
+    label = maru_line("オードブルあり", u(46), fg, WHITE, u(4), tracking=u(2))
+    blit(base, label, (W - label.width) / 2, top + (band - label.height) / 2 + u(8))
 
 
-def flyer_strawberry() -> Image.Image:
-    print("strawberry")
-    base = vgradient(W, H, [(0, (255, 236, 242)), (1, (255, 210, 222))]).convert("RGBA")
-    scatter_hearts(base, (255, 170, 190, 90), 14, 1, u(18), u(46))
-    place_zones(
-        base,
-        W / 2,
-        u(120),
-        H - u(120),
-        [
-            heart_image(u(54), PINK),
-            u(12),
-            event_title(u(78), ROSE),
-        ],
-        [date_bubbles(WHITE, ROSE, PINK, u(250))],
-        [offer_pill(PINK, WHITE, 36), u(14), render("12月24日・25日・26日", "gothic", u(24), INK)],
-    )
-    round_frame(base, u(36), u(36), PINK, 4)
-    return finish(base, edge=(255, 180, 198))
+def stack_filled(base, title, dates, mascot_builder, bottom_reserved: int) -> None:
+    gap = u(12)
+    top = u(48)
+    room = H - bottom_reserved - top - title.height - dates.height - gap * 3
+    room = max(u(320), room)
+    mascot = mascot_builder(room)
+    if mascot.width > W - u(80):
+        scale = (W - u(80)) / mascot.width
+        mascot = mascot.resize((int(mascot.width * scale), int(mascot.height * scale)), Image.Resampling.LANCZOS)
+    if dates.width > W - u(48):
+        scale = (W - u(48)) / dates.width
+        dates = dates.resize((int(dates.width * scale), int(dates.height * scale)), Image.Resampling.LANCZOS)
+    y = top
+    blit(base, title, (W - title.width) / 2, y)
+    y += title.height + gap
+    blit(base, mascot, (W - mascot.width) / 2, y)
+    y += mascot.height + gap
+    blit(base, dates, (W - dates.width) / 2, y)
 
 
-def flyer_mint() -> Image.Image:
-    print("mint")
-    base = vgradient(W, H, [(0, (236, 250, 246)), (1, (214, 238, 228))]).convert("RGBA")
-    blit(base, snow_layer(7), 0, 0, quiet=True)
-    title = event_title(u(72), MINT_DEEP)
-    card = Image.new("RGBA", (title.width + u(80), title.height + u(56)), (0, 0, 0, 0))
-    ImageDraw.Draw(card).rounded_rectangle((0, 0, card.width - 1, card.height - 1), radius=u(28), fill=WHITE)
-    card.alpha_composite(title, ((card.width - title.width) // 2, (card.height - title.height) // 2))
-    place_zones(
-        base,
-        W / 2,
-        u(110),
-        H - u(110),
-        [star_image(u(22), u(9), MINT), u(16), card],
-        [inline_dates(MINT_DEEP, MINT, u(58), u(32), u(26), MINT)],
-        [offer_pill(MINT, WHITE, 34)],
-    )
-    round_frame(base, u(34), u(40), MINT, 4)
-    return finish(base, edge=(186, 220, 208))
+def flyer_bunny() -> Image.Image:
+    print("bunny")
+    base = Image.new("RGBA", (W, H), HOT)
+    tile_hearts(base, (255, 255, 255, 55), u(78), u(26))
+    scatter_sparkles(base, (255, 255, 255, 210), 14, 3, u(16), u(34))
+    title = event_title(u(86), WHITE, HOT_DEEP, u(7))
+    dates = date_chips(WHITE, HOT_DEEP)
+    def build(h):
+        face = bunny(h, WHITE, BUBBLE, RED, True)
+        return face
+    stack_filled(base, title, dates, build, u(230))
+    offer_banner(base, HOT_DEEP, WHITE)
+    return finish(base, edge=HOT_DEEP)
 
 
-def flyer_ribbon() -> Image.Image:
-    print("ribbon")
-    base = vgradient(W, H, [(0, (255, 248, 244)), (1, (255, 236, 228))]).convert("RGBA")
-    band_h = u(560)
+def flyer_kitty() -> Image.Image:
+    print("kitty")
+    base = vgradient(W, H, [(0, (255, 214, 228)), (1, (255, 176, 204))]).convert("RGBA")
+    polka(base, (255, 255, 255, 90), u(54), u(10))
+    title = event_title(u(82), WHITE, ROSE, u(7))
+    dates = date_chips(ROSE, WHITE)
+    def build(h):
+        return kitty(int(h * 0.92), WHITE, (255, 196, 214, 255), HOT)
+    stack_filled(base, title, dates, build, u(230))
+    offer_banner(base, ROSE, WHITE)
+    return finish(base, edge=ROSE)
+
+
+def flyer_bear() -> Image.Image:
+    print("bear")
+    base = Image.new("RGBA", (W, H), (255, 244, 236, 255))
+    tile_hearts(base, (255, 170, 180, 70), u(84), u(24))
+    title = event_title(u(80), RED, WHITE, u(7))
+    dates = date_chips(RED, WHITE)
+    def build(h):
+        face = bear(int(h * 0.92), (150, 96, 72, 255), (236, 206, 180, 255), (214, 120, 120, 255))
+        hat = bunny(int(h * 0.01), WHITE, BUBBLE, RED, True)  # unused, keep signature simple
+        del hat
+        return face
+    stack_filled(base, title, dates, build, u(230))
+    offer_banner(base, RED, WHITE)
+    return finish(base, edge=RED)
+
+
+def flyer_ribbon_bunny() -> Image.Image:
+    print("ribbon-bunny")
+    base = vgradient(W, H, [(0, (244, 228, 255)), (1, (224, 196, 246))]).convert("RGBA")
+    scatter_sparkles(base, (255, 255, 255, 220), 16, 5, u(14), u(30))
+    title = event_title(u(78), WHITE, LAV, u(7))
+    ribbon = bow(u(220), (255, 120, 170, 255), WHITE)
+    dates = date_chips(WHITE, LAV, (210, 170, 240, 255))
+    def build(h):
+        face = bunny(int(h * 0.78), WHITE, (230, 190, 255, 255), (255, 120, 170, 255), False)
+        group_h = face.height + ribbon.height // 3
+        canvas = Image.new("RGBA", (max(face.width, ribbon.width), face.height + u(10)), (0, 0, 0, 0))
+        canvas.alpha_composite(face, ((canvas.width - face.width) // 2, u(10)))
+        canvas.alpha_composite(ribbon, ((canvas.width - ribbon.width) // 2, 0))
+        return canvas
+    stack_filled(base, title, dates, build, u(230))
+    offer_banner(base, LAV, WHITE)
+    return finish(base, edge=LAV)
+
+
+def flyer_gingham() -> Image.Image:
+    print("gingham")
+    base = Image.new("RGBA", (W, H), (255, 228, 236, 255))
+    gingham(base, (255, 182, 206, 255), u(48))
+    # white card so the pattern doesn't eat the type
     d = ImageDraw.Draw(base)
-    d.rectangle((0, 0, W, band_h), fill=(232, 96, 122, 255))
-    d.polygon([(0, band_h), (W // 2, band_h + u(46)), (W, band_h)], fill=(232, 96, 122, 255))
-    title = event_title(u(76), WHITE)
-    blit(base, title, (W - title.width) / 2, u(150))
-    lines = []
-    for md, jp, _en in DATES:
-        m, day = md.split(".")
-        lines.append(
-            row(
-                [
-                    heart_image(u(28), PINK),
-                    render(f"{int(m)}月{int(day)}日（{jp}）", "gothic_b", u(40), INK, tracking=u(1)),
-                ],
-                u(16),
-            )
-        )
-    block = column(spaced(lines, u(28)))
-    offer = offer_pill((232, 96, 122, 255), WHITE, 34)
-    group = column([block, u(36), offer])
-    blit(base, group, (W - group.width) / 2, band_h + u(90) + max(0, (H - band_h - u(160) - group.height) / 2))
-    return finish(base, edge=(232, 160, 176))
+    m = u(36)
+    d.rounded_rectangle((m, m, W - m, H - m), radius=u(36), fill=(255, 250, 252, 245))
+    title = event_title(u(76), HOT, WHITE, u(6))
+    dates = date_chips(HOT, WHITE)
+    def build(h):
+        return kitty(int(h * 0.9), (255, 214, 226, 255), WHITE, HOT)
+    stack_filled(base, title, dates, build, u(70))
+    # offer sits inside the card, not a full-bleed banner
+    offer = maru_line("オードブルあり", u(40), WHITE, HOT, u(4), tracking=u(2))
+    pill_im = pill(offer, HOT, HOT, u(36), u(12))
+    blit(base, pill_im, (W - pill_im.width) / 2, H - u(150))
+    return finish(base, edge=HOT)
 
 
-def flyer_lavender() -> Image.Image:
-    print("lavender")
-    base = vgradient(W, H, [(0, (244, 236, 255)), (1, (228, 214, 246))]).convert("RGBA")
-    big = heart_image(u(520), (210, 180, 230, 70))
-    blit(base, big, (W - big.width) / 2, u(180), quiet=True)
-    scatter_stars(base, (180, 150, 220, 140), 18, 4, u(8), u(18))
-    place_zones(
-        base,
-        W / 2,
-        u(120),
-        H - u(120),
-        [event_title(u(74), LAV)],
-        [date_bubbles((255, 255, 255, 230), LAV, (176, 120, 190, 255), u(246))],
-        [offer_pill(LAV, WHITE, 34)],
-    )
-    round_frame(base, u(34), u(42), (180, 150, 214, 255), 4)
-    return finish(base, edge=(200, 180, 224))
-
-
-def flyer_candy() -> Image.Image:
-    print("candy")
-    base = Image.new("RGBA", (W, H), (255, 248, 250, 255))
-    colors = ((255, 143, 171, 255), (120, 196, 176, 255), (176, 150, 224, 255))
-    circles = []
-    for (md, jp, _en), color in zip(DATES, colors):
+def flyer_hearts() -> Image.Image:
+    print("hearts")
+    base = Image.new("RGBA", (W, H), (255, 246, 250, 255))
+    tile_hearts(base, (255, 170, 196, 80), u(70), u(28))
+    title = event_title(u(78), HOT_DEEP, WHITE, u(7))
+    tones = (HOT, (255, 122, 162, 255), (255, 96, 150, 255))
+    heart_size = u(430)
+    hearts = []
+    for (md, jp, _en), tone in zip(DATES, tones):
         day = str(int(md.split(".")[1]))
         label = column(
             [
-                render("12月", "gothic_b", u(22), WHITE),
-                u(2),
-                render(day, "gothic_black", u(92), WHITE, features=LINING),
-                u(2),
-                render(jp, "gothic_black", u(32), WHITE),
+                maru_line(day, u(78), WHITE),
+                maru_line(jp, u(32), WHITE),
             ]
         )
-        dia = u(340)
-        bub = Image.new("RGBA", (dia, dia), (0, 0, 0, 0))
-        ImageDraw.Draw(bub).ellipse((4, 4, dia - 5, dia - 5), fill=color)
-        bub.alpha_composite(label, ((dia - label.width) // 2, (dia - label.height) // 2))
-        circles.append(bub)
-    place_zones(
-        base,
-        W / 2,
-        u(100),
-        H - u(90),
-        [event_title(u(70), ROSE)],
-        [column(spaced(circles, u(22)))],
-        [offer_pill(ROSE, WHITE, 34)],
-    )
-    round_frame(base, u(28), u(32), PINK_SOFT, 3)
-    return finish(base, edge=(255, 200, 214))
+        hrt = heart_image(heart_size, tone)
+        canvas = Image.new("RGBA", hrt.size, (0, 0, 0, 0))
+        canvas.alpha_composite(hrt, (0, 0))
+        canvas.alpha_composite(label, ((hrt.width - label.width) // 2, int(hrt.height * 0.36)))
+        hearts.append(canvas)
+    dates = row(hearts, u(4))
+    if dates.width > W - u(24):
+        scale = (W - u(24)) / dates.width
+        dates = dates.resize((int(dates.width * scale), int(dates.height * scale)), Image.Resampling.LANCZOS)
+    gap = u(28)
+    y = u(36)
+    blit(base, title, (W - title.width) / 2, y)
+    y += title.height + gap
+    face_h = H - u(250) - dates.height - y - gap
+    face = bunny(max(u(280), face_h), WHITE, BUBBLE, RED, True)
+    blit(base, face, (W - face.width) / 2, y)
+    blit(base, dates, (W - dates.width) / 2, y + face.height + gap)
+    offer_banner(base, HOT, WHITE)
+    return finish(base, edge=HOT)
 
 
-def flyer_sky() -> Image.Image:
-    print("sky")
-    base = vgradient(W, H, [(0, (226, 242, 255)), (1, (196, 224, 246))]).convert("RGBA")
-    clouds = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(clouds)
-    rng = random.Random(6)
-    for _ in range(9):
-        x = rng.randint(-40, W)
-        y = rng.randint(40, H - 40)
-        w = rng.randint(u(160), u(340))
-        h = rng.randint(u(70), u(130))
-        cd.ellipse((x, y, x + w, y + h), fill=(255, 255, 255, 150))
-    blit(base, clouds.filter(ImageFilter.GaussianBlur(u(6))), 0, 0, quiet=True)
-    cards = []
-    for md, jp, _en in DATES:
-        m, d = md.split(".")
-        label = column(
-            [
-                render(f"{int(m)}/{int(d)}", "gothic_black", u(40), SKY, features=LINING),
-                u(4),
-                render(jp, "gothic_b", u(28), (120, 160, 200, 255)),
-            ]
-        )
-        w, h = label.width + u(70), label.height + u(48)
-        card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(card).rounded_rectangle((0, 0, w - 1, h - 1), radius=u(24), fill=WHITE)
-        card.alpha_composite(label, ((w - label.width) // 2, (h - label.height) // 2))
-        cards.append(card)
-    place_zones(
-        base,
-        W / 2,
-        u(110),
-        H - u(110),
-        [event_title(u(72), SKY)],
-        [row(cards, u(18))],
-        [offer_pill(SKY, WHITE, 34)],
-    )
-    round_frame(base, u(32), u(36), (140, 186, 220, 255), 4)
-    return finish(base, edge=(170, 206, 230))
-
-
-def flyer_peach() -> Image.Image:
-    print("peach")
-    base = vgradient(W, H, [(0, (255, 242, 232)), (1, (255, 220, 204))]).convert("RGBA")
-    scatter_hearts(base, (255, 186, 160, 100), 10, 9, u(16), u(36))
-    place_zones(
-        base,
-        W / 2,
-        u(120),
-        H - u(110),
-        [
-            render("Christmas", "script", u(96), PEACH),
-            u(8),
-            event_title(u(64), (150, 64, 62, 255)),
-        ],
-        [inline_dates((150, 64, 62, 255), PEACH, u(60), u(32), u(22), PEACH)],
-        [offer_pill(PEACH, WHITE, 34)],
-    )
-    round_frame(base, u(34), u(40), (232, 140, 120, 255), 4)
-    return finish(base, edge=(240, 190, 170))
-
-
-def flyer_vertical_cute() -> Image.Image:
-    print("vertical-cute")
-    base = vgradient(W, H, [(0, (255, 236, 244)), (1, (255, 214, 226))]).convert("RGBA")
-    scatter_hearts(base, (255, 170, 190, 80), 12, 8, u(16), u(40))
-    title = vertical_text("クリスマスイベント", font("gothic_black", u(72)), ROSE, step=u(92))
-    title_x = W - u(180) - title.width
-    title_y = max(u(120), (H - title.height) // 2)
-    blit(base, title, title_x, title_y)
+def flyer_side() -> Image.Image:
+    print("side")
+    base = Image.new("RGBA", (W, H), (255, 228, 240, 255))
+    polka(base, (255, 255, 255, 150), u(42), u(9))
     d = ImageDraw.Draw(base)
-    line_x = title_x - u(36)
-    d.line((line_x, title_y, line_x, title_y + title.height), fill=PINK, width=3)
-    dates = []
-    for md, jp, _en in DATES:
-        m, day = md.split(".")
-        dates.append(render(f"{int(m)}/{int(day)}  {jp}", "gothic_black", u(48), INK, features=LINING))
-    block = column(
-        [
-            render("12月", "gothic_b", u(28), PINK, tracking=u(4)),
-            u(16),
-            column(spaced(dates, u(20))),
-            u(28),
-            offer_pill(PINK, WHITE, 30),
-        ]
-    )
-    left_cx = line_x * 0.46
-    y = title_y + (title.height - block.height) / 2
-    blit(base, block, left_cx - block.width / 2, y)
-    return finish(base, edge=(255, 180, 198))
+    d.rounded_rectangle((u(22), u(22), W - u(22), H - u(22)), radius=u(36), outline=HOT, width=u(10))
+    title = event_title(u(78), HOT_DEEP, WHITE, u(6))
+    dates = date_chips(HOT, WHITE)
+    def build(h):
+        return kitty(int(h * 0.92), WHITE, (255, 196, 214, 255), HOT)
+    stack_filled(base, title, dates, build, u(250))
+    offer_banner(base, HOT, WHITE)
+    return finish(base, edge=HOT)
 
 
-def flyer_stickers() -> Image.Image:
-    print("stickers")
-    base = Image.new("RGBA", (W, H), (255, 252, 253, 255))
-    scatter_stars(base, (255, 170, 190, 160), 10, 11, u(8), u(16))
-    scatter_stars(base, (140, 196, 180, 160), 8, 12, u(8), u(14))
-    colors = ((255, 228, 236, 255), (226, 246, 238, 255), (236, 228, 250, 255))
-    inks = (ROSE, MINT_DEEP, LAV)
-    angles = (-7, 5, -4)
-    stickers = []
-    for (md, jp, _en), bg, fg, ang in zip(DATES, colors, inks, angles):
-        m, d = md.split(".")
-        label = column(
-            [
-                render(f"{int(m)}/{int(d)}", "gothic_black", u(48), fg, features=LINING),
-                u(6),
-                render(jp, "gothic_black", u(36), fg),
-            ]
-        )
-        w, h = u(390), u(240)
-        card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(card).rounded_rectangle((2, 2, w - 3, h - 3), radius=u(28), fill=bg, outline=fg, width=3)
-        card.alpha_composite(label, ((w - label.width) // 2, (h - label.height) // 2))
-        stickers.append(crop_alpha(card.rotate(ang, expand=True, resample=Image.Resampling.BICUBIC), 2))
-    place_zones(
-        base,
-        W / 2,
-        u(90),
-        H - u(90),
-        [event_title(u(68), ROSE)],
-        [column(spaced(stickers, u(16)))],
-        [offer_pill(ROSE, WHITE, 34)],
-    )
-    return finish(base, edge=(255, 210, 220))
+def flyer_pop() -> Image.Image:
+    print("pop")
+    base = vgradient(W, H, [(0, (255, 120, 170)), (0.5, (255, 90, 150)), (1, (214, 70, 170))]).convert("RGBA")
+    scatter_sparkles(base, (255, 255, 255, 230), 22, 9, u(18), u(40))
+    tile_hearts(base, (255, 255, 255, 40), u(90), u(30))
+    title = event_title(u(84), WHITE, (150, 20, 80, 255), u(8))
+    dates = date_chips(WHITE, HOT_DEEP)
+    def build(h):
+        return bear(int(h * 0.9), (255, 214, 170, 255), WHITE, HOT)
+    stack_filled(base, title, dates, build, u(230))
+    offer_banner(base, (150, 20, 90, 255), WHITE)
+    return finish(base, edge=(150, 20, 90, 255))
 
 
-def flyer_cane() -> Image.Image:
-    print("cane")
-    base = Image.new("RGBA", (W, H), (255, 250, 250, 255))
-    head = u(430)
-    foot = u(280)
+def flyer_tall() -> Image.Image:
+    print("tall")
+    base = Image.new("RGBA", (W, H), (255, 214, 230, 255))
+    tile_hearts(base, (255, 255, 255, 90), u(72), u(26))
+    title = event_title(u(80), WHITE, HOT_DEEP, u(7))
+    dates = date_chips(WHITE, HOT_DEEP)
+    def build(h):
+        return bear(int(h * 0.92), (255, 186, 206, 255), WHITE, HOT)
+    stack_filled(base, title, dates, build, u(230))
+    offer_banner(base, HOT_DEEP, WHITE)
+    return finish(base, edge=HOT_DEEP)
+
+
+def flyer_classic() -> Image.Image:
+    print("classic")
+    base = Image.new("RGBA", (W, H), HOT)
+    tile_hearts(base, (255, 255, 255, 50), u(72), u(24))
     d = ImageDraw.Draw(base)
-    d.rectangle((0, 0, W, head), fill=(214, 64, 84, 255))
-    d.rectangle((0, H - foot, W, H), fill=(214, 64, 84, 255))
-    # soft candy stripes in the header
-    stripe = Image.new("RGBA", (W, head), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(stripe)
-    for i in range(-head, W, u(36)):
-        sd.line((i, 0, i + head, head), fill=(255, 255, 255, 38), width=u(14))
-    blit(base, stripe, 0, 0, quiet=True)
-    title = event_title(u(64), WHITE)
-    blit(base, title, (W - title.width) / 2, (head - title.height) / 2)
-    cards = []
-    for md, jp, _en in DATES:
-        m, day = md.split(".")
-        label = column(
-            [
-                render(f"{int(m)}/{int(day)}", "gothic_black", u(52), (214, 64, 84, 255), features=LINING),
-                u(4),
-                render(jp, "gothic_b", u(30), INK),
-            ]
-        )
-        w, h = label.width + u(64), label.height + u(40)
-        card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(card).rounded_rectangle(
-            (1, 1, w - 2, h - 2), radius=u(22), fill=WHITE, outline=(214, 64, 84, 255), width=3
-        )
-        card.alpha_composite(label, ((w - label.width) // 2, (h - label.height) // 2))
-        cards.append(card)
-    row_im = row(cards, u(16))
-    mid_top = head + u(30)
-    mid_bot = H - foot - u(20)
-    blit(base, row_im, (W - row_im.width) / 2, mid_top + (mid_bot - mid_top - row_im.height) / 2)
-    offer = render("オードブルあり", "gothic_black", u(40), WHITE, tracking=u(3))
-    blit(base, offer, (W - offer.width) / 2, H - foot + (foot - offer.height) / 2)
-    return finish(base, edge=(214, 120, 130))
+    m = u(28)
+    d.rounded_rectangle((m, m, W - m, H - m), radius=u(42), fill=(255, 250, 252, 255))
+    title = event_title(u(72), HOT, WHITE, u(6))
+    bow_im = bow(u(180), HOT, WHITE)
+    dates = date_chips(HOT, WHITE)
+    def build(h):
+        face = bunny(int(h * 0.86), (255, 236, 242, 255), HOT, RED, True)
+        return face
+    # manual so the bow sits on the title
+    gap = u(8)
+    top = m + u(36)
+    bottom = H - m - u(36)
+    # measure
+    face_h = bottom - top - title.height - bow_im.height // 2 - dates.height - u(150) - gap * 3
+    face_h = max(u(300), face_h)
+    face = build(face_h)
+    y = top
+    blit(base, bow_im, (W - bow_im.width) / 2, y)
+    y += bow_im.height // 2
+    blit(base, title, (W - title.width) / 2, y)
+    y += title.height + gap
+    blit(base, face, (W - face.width) / 2, y)
+    y += face.height + gap
+    blit(base, dates, (W - dates.width) / 2, y)
+    y += dates.height + u(16)
+    offer = pill(maru_line("オードブルあり", u(34), WHITE), HOT, HOT, u(32), u(12))
+    blit(base, offer, (W - offer.width) / 2, min(y, bottom - offer.height))
+    return finish(base, edge=HOT_DEEP)
 
 
 FLYERS = (
-    ("01_strawberry", "いちご", flyer_strawberry),
-    ("02_mint", "ミント", flyer_mint),
-    ("03_ribbon", "リボン", flyer_ribbon),
-    ("04_lavender", "ラベンダー", flyer_lavender),
-    ("05_candy", "キャンディ", flyer_candy),
-    ("06_sky", "そら", flyer_sky),
-    ("07_peach", "ピーチ", flyer_peach),
-    ("08_vertical", "縦書き", flyer_vertical_cute),
-    ("09_stickers", "ステッカー", flyer_stickers),
-    ("10_cane", "赤白", flyer_cane),
+    ("01_bunny", "うさサンタ", flyer_bunny),
+    ("02_kitty", "ねこ", flyer_kitty),
+    ("03_bear", "くま", flyer_bear),
+    ("04_ribbon", "リボン", flyer_ribbon_bunny),
+    ("05_gingham", "ギンガム", flyer_gingham),
+    ("06_hearts", "ハート", flyer_hearts),
+    ("07_side", "ドット", flyer_side),
+    ("08_pop", "ポップ", flyer_pop),
+    ("09_tall", "ピンクくま", flyer_tall),
+    ("10_classic", "クラシック", flyer_classic),
 )
 
 
